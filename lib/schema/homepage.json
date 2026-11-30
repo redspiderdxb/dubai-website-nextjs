@@ -4,9 +4,10 @@
     {
       "@type": "Organization",
       "@id": "https://www.redspider.ae/#organization",
-      "name": "RedSpider Web & Art Design | Web Design Dubai, UAE",
+      "name": "RedSpider Web & Art Design",
+      "alternateName": "RedSpider",
       "url": "https://www.redspider.ae/",
-      "logo": "https://www.redspider.ae/wp-content/uploads/2017/01/logo.png",
+      "logo": "https://www.redspider.ae/assets/img/logo.svg?dpl=dpl_DKKboNM6r6VwJS6EEmEwAq8xNs7t",
       "contactPoint": {
         "@type": "ContactPoint",
         "telephone": "+971555515475",
@@ -28,9 +29,10 @@
     {
       "@type": "LocalBusiness",
       "@id": "https://www.redspider.ae/#localbusiness",
-      "name": "RedSpider Web & Art Design | Web Design Dubai, UAE",
+      "name": "RedSpider Web & Art Design",
+      "alternateName": "RedSpider",
       "url": "https://www.redspider.ae/",
-      "image": "https://www.redspider.ae/wp-content/uploads/2017/01/logo.png",
+      "image": "https://www.redspider.ae/assets/img/logo.svg?dpl=dpl_DKKboNM6r6VwJS6EEmEwAq8xNs7t",
       "telephone": "+971555515475",
       "priceRange": "Contact: +971555515475 | Email: info@redspider.ae",
       "aggregateRating": {
@@ -90,7 +92,7 @@
     {
       "@type": "Service",
       "@id": "https://www.redspider.ae/#service",
-      "serviceType": "Web Design Dubai | Best Web Design & Development Company Dubai ",
+      "serviceType": "Web Design Dubai | Best Web Design & Development Company Dubai",
       "provider": {
         "@id": "https://www.redspider.ae/#organization"
       },
@@ -108,7 +110,7 @@
         "priceCurrency": "AED",
         "price": "Contact us for pricing"
       },
-      "description": "RedSpider is a market-leading Web Design Dubai company with over 13 years of experience, delivering innovative digital solutions across the UAE."
+      "description": "RedSpider Web & Art Design is a web design and development company with over 13 years of experience, delivering innovative digital solutions across the UAE."
     },
     {
       "@type": "FAQPage",
@@ -119,7 +121,7 @@
           "name": "What makes RedSpider a trusted web design company in Dubai?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "RedSpider is an experienced web development company with more than 14 years of experience in creating custom websites for businesses in Dubai. We specialize in creating modern, easy-to-use, and SEO-friendly websites that can help businesses enhance their online presence and generate leads."
+            "text": "RedSpider Web & Art Design is an experienced web development company with more than 14 years of experience in creating custom websites for businesses in Dubai. We specialize in creating modern, easy-to-use, and SEO-friendly websites that can help businesses enhance their online presence and generate leads."
           }
         },
         {
