@@ -8,10 +8,10 @@ import SharjahHero from "../components/location-pages/SharjahHero";
 import SharjahBody from "../components/location-pages/SharjahBody";
 
 export default function WebDesignSharjah() {
-  const title = "Web Design Sharjah | Website Design Company In Sharjah, UAE";
+  const title = "Web Design in Sharjah for UAE Businesses | RedSpider";
 
   const description =
-    "RedSpider provides Professional Web Design Sharjah Services, helping businesses establish a strong online presence with custom & responsive websites.";
+    "Explore web design in Sharjah for company websites, product catalogues and online stores. View RedSpider's work and request a quote for your website.";
 
   const pageUrl = `${SITE_URL}/web-design-sharjah/`;
 

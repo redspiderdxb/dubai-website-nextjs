@@ -10,7 +10,7 @@ export default function SharjahHero() {
               
 
               <h1 className="rs-process-title mb-0">
-               Professional Web Development & Web Design in Sharjah
+               Web Design in Sharjah for Businesses
               </h1>
             </div>
           </div>
