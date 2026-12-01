@@ -8,6 +8,9 @@ import ContactInfoForm from "../components/contact/ContactInfoForm";
 import ContactMap from "../components/contact/ContactMap";
 import { SITE_URL } from "../lib/seo";
 
+// Business address shown on the Contact page (CMS value is outdated).
+const BUSINESS_ADDRESS = "1401, The H, Office Tower, Sheikh Zayed Road, Dubai, UAE";
+
 function slimContactData(data) {
   if (!data || typeof data !== "object") {
     return null;
@@ -20,7 +23,7 @@ function slimContactData(data) {
     hero_title: data.hero_title || null,
     info_title: data.info_title || null,
     info_description: data.info_description || null,
-    address: data.address || null,
+    address: BUSINESS_ADDRESS,
     business_hours: data.business_hours || null,
     phone_1: data.phone_1 || null,
     phone_2: data.phone_2 || null,

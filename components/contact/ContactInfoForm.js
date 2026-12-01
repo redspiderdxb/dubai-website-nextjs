@@ -88,7 +88,7 @@ export default function ContactInfoForm({ data }) {
 
   const address =
     data?.address ||
-    "Sofitel, Burj Gate Tower- Office 1002-Sheikh Zayed Road, Downtown Dubai - Dubai. United Arab Emirates";
+    "1401, The H, Office Tower, Sheikh Zayed Road, Dubai, UAE";
 
   const businessHours = data?.business_hours || "Monday - Sunday, 8am - 8pm";
 

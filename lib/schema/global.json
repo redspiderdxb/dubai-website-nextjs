@@ -14,7 +14,7 @@
       "image": "https://www.redspider.ae/assets/img/og-image.webp",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Sofitel, Burj Gate Tower, Office 1002, Sheikh Zayed Road, Downtown Dubai",
+        "streetAddress": "1401, The H, Office Tower, Sheikh Zayed Road, Dubai, UAE",
         "addressLocality": "Dubai",
         "addressCountry": "AE"
       },
@@ -39,7 +39,7 @@
       "telephone": "+971555515475",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Sofitel, Burj Gate Tower, Office 1002, Sheikh Zayed Road, Downtown Dubai",
+        "streetAddress": "1401, The H, Office Tower, Sheikh Zayed Road, Dubai, UAE",
         "addressLocality": "Dubai",
         "addressCountry": "AE"
       },
