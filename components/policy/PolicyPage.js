@@ -16,6 +16,7 @@ export default function PolicyPage({
   intro = [],
   sections = [],
   lastUpdated,
+  brand = "RedSpider",
 }) {
   return (
     <>
@@ -71,7 +72,7 @@ export default function PolicyPage({
                   <aside className="privacy-policy-rail" aria-hidden="true">
                     <span className="privacy-policy-rail-line"></span>
                     <span className="privacy-policy-rail-label">{label}</span>
-                    <span className="privacy-policy-rail-brand">RedSpider</span>
+                    <span className="privacy-policy-rail-brand">{brand}</span>
                   </aside>
 
                   <div className="privacy-policy-copy">
@@ -79,7 +80,9 @@ export default function PolicyPage({
                       className="privacy-policy-intro"
                       data-aos="fade-up"
                     >
-                      <p className="privacy-policy-lead">{lead}</p>
+                      {lead ? (
+                        <p className="privacy-policy-lead">{lead}</p>
+                      ) : null}
                       {intro.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}

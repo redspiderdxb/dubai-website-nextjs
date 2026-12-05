@@ -139,6 +139,10 @@ export default function Footer() {
       name: "Cookie Policy",
       path: "/cookie-policy/",
     },
+    {
+      name: "Refund & Project Freeze Policy",
+      path: "/refund-project-freeze-policy/",
+    },
   ];
 
   /* =====================================================
