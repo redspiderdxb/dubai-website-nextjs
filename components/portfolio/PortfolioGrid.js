@@ -333,6 +333,48 @@ const PINNED_PORTFOLIO_IDS = [
   167, // ATS
 ];
 
+// Static featured projects (not from the CMS). Shown first on the Websites view,
+// in this exact order, ahead of the pinned CMS projects. Paths starting with "/"
+// are used as-is by resolveGalleryImage.
+const STATIC_FEATURED_PORTFOLIO_PROJECTS = [
+  {
+    id: "static-preview-group",
+    name: "Preview Group",
+    slug: "preview-group",
+    description: "Corporate Website",
+    image: "/assets/img/portfolio/preview-group-thumb.webp",
+    fullImage: "/assets/img/portfolio/preview-group.webp",
+    project_url: "https://www.previewgroup.ae",
+  },
+  {
+    id: "static-al-waha-clinic",
+    name: "Al Waha Clinic",
+    slug: "al-waha-clinic",
+    description: "Healthcare Website",
+    image: "/assets/img/portfolio/al-waha-clinic-thumb.webp",
+    fullImage: "/assets/img/portfolio/al-waha-clinic.webp",
+    project_url: "https://www.alwahaclinic.ae/",
+  },
+  {
+    id: "static-silkor-uae",
+    name: "Silkor UAE",
+    slug: "silkor-uae",
+    description: "Healthcare & Beauty Website",
+    image: "/assets/img/portfolio/silkor-uae-thumb.webp",
+    fullImage: "/assets/img/portfolio/silkor-uae.webp",
+    project_url: "https://silkor-uae.vercel.app/index.html",
+  },
+  {
+    id: "static-thrifty-uae",
+    name: "Thrifty UAE",
+    slug: "thrifty-uae",
+    description: "Car Rental Website",
+    image: "/assets/img/portfolio/thrifty-uae-thumb.webp",
+    fullImage: "/assets/img/portfolio/thrifty-uae.webp",
+    project_url: "https://thriftyuae.rsworkspace.net/",
+  },
+];
+
 // Project URL option hidden by CMS ID (the card, image and lightbox stay visible).
 // NOT_WORKING projects: link hidden; grouped third after the pinned 21.
 const NOT_WORKING_HIDDEN_IDS = new Set([
@@ -617,6 +659,16 @@ function formatGalleries(data = []) {
     };
   });
 }
+
+// Static projects in the same shape as CMS galleries. Built here, after
+// formatGalleries and its module-level helpers have been initialised.
+const STATIC_FEATURED_PROJECTS = formatGalleries(
+  STATIC_FEATURED_PORTFOLIO_PROJECTS,
+).map((project, index) => ({
+  ...project,
+  fullImage: STATIC_FEATURED_PORTFOLIO_PROJECTS[index].fullImage,
+  staticFeatured: true,
+}));
 
 function PortfolioProjectImage({ src, alt, priority = false }) {
   const [imageSrc, setImageSrc] = useState(src || FALLBACK_IMAGE);
@@ -1094,7 +1146,10 @@ export default function PortfolioGrid({
   const filteredProjectsBeforePagination = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
 
-    const matchedProjects = allGalleries.filter((project) => {
+    // Static featured projects are part of the pool and follow the same category/search rules.
+    const projectPool = [...STATIC_FEATURED_PROJECTS, ...allGalleries];
+
+    const matchedProjects = projectPool.filter((project) => {
       // Card-level hiding (before category, industry, search and pagination)
       if (
         HIDE_UNAVAILABLE_PORTFOLIO_PROJECTS &&
@@ -1135,7 +1190,16 @@ export default function PortfolioGrid({
 
     // Websites view only (no industry filter): pinned projects first
     if (filter === "filter-websites" && !industryFilter) {
-      const pinnedOrder = applyPinnedOrder(matchedProjects);
+      // Static featured projects stay at the very top, in their listed order.
+      const featuredFirst = matchedProjects.filter(
+        (project) => project.staticFeatured,
+      );
+      const pinnedOrder = [
+        ...featuredFirst,
+        ...applyPinnedOrder(
+          matchedProjects.filter((project) => !project.staticFeatured),
+        ),
+      ];
 
       // Default view only (no search): CMS 235 at Page 2, position 1 (index 24)
       return normalizedSearch
@@ -1169,7 +1233,7 @@ export default function PortfolioGrid({
       id: project.id,
       title: project.title,
       image: project.image,
-      fullImage: project.image,
+      fullImage: project.fullImage || project.image,
       imageAlt: `${project.title} preview`,
       openLabel: "Open image",
       openAria: `Open ${project.title} image in a new tab`,
