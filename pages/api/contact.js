@@ -11,6 +11,7 @@ import { getClientIp } from "../../lib/getClientIp";
 import { getLocationFromIp } from "../../lib/getLocationFromIp";
 import {
   containsDisallowedMarkup,
+  containsLineBreak,
   getBotTrapReason,
   isContactRateLimited,
   sanitizeClientIp,
@@ -40,13 +41,17 @@ function collectFieldErrors(body) {
   const subjectText = String(body.subject || "");
   const subjectError = !subjectText.trim()
     ? "Choose an enquiry type."
-    : validatePlainText(subjectText, "enquiry type");
+    : containsLineBreak(subjectText)
+      ? "Enter a valid enquiry type."
+      : validatePlainText(subjectText, "enquiry type");
 
   if (subjectError) {
     errors.subject = subjectError;
   }
 
-  const countryError = validatePlainText(body.country, "country");
+  const countryError = containsLineBreak(body.country)
+    ? "Enter a valid country."
+    : validatePlainText(body.country, "country");
 
   if (countryError) {
     errors.country = countryError;
