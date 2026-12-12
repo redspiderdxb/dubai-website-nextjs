@@ -4,10 +4,17 @@ import {
   validateMessage,
   validateName,
   validatePhone,
+  validatePlainText,
 } from "../../lib/formValidation";
 import { sendContactEmails } from "../../lib/email";
 import { getClientIp } from "../../lib/getClientIp";
 import { getLocationFromIp } from "../../lib/getLocationFromIp";
+import {
+  containsDisallowedMarkup,
+  getBotTrapReason,
+  isContactRateLimited,
+  sanitizeClientIp,
+} from "../../lib/contactSpam";
 
 const SUCCESS_MESSAGE =
   "Thank you! Your enquiry has been submitted successfully. We will contact you soon.";
@@ -30,10 +37,19 @@ function collectFieldErrors(body) {
     errors.phone = phoneError;
   }
 
-  const subjectError = body.subject?.trim() ? "" : "Choose an enquiry type.";
+  const subjectText = String(body.subject || "");
+  const subjectError = !subjectText.trim()
+    ? "Choose an enquiry type."
+    : validatePlainText(subjectText, "enquiry type");
 
   if (subjectError) {
     errors.subject = subjectError;
+  }
+
+  const countryError = validatePlainText(body.country, "country");
+
+  if (countryError) {
+    errors.country = countryError;
   }
 
   const contentError = validateMessage(body.content, "message");
@@ -89,6 +105,23 @@ export default async function handler(req, res) {
   }
 
   const body = req.body || {};
+  const ipAddress = sanitizeClientIp(getClientIp(req));
+  const trapReason = getBotTrapReason(body);
+
+  if (trapReason) {
+    console.warn("Dropped contact submission:", trapReason);
+    return res.status(200).json({
+      success: true,
+      message: SUCCESS_MESSAGE,
+    });
+  }
+
+  if (isContactRateLimited(ipAddress)) {
+    return res.status(429).json({
+      message: "Too many requests. Please wait a moment and try again.",
+    });
+  }
+
   const errors = collectFieldErrors(body);
 
   if (Object.keys(errors).length > 0) {
@@ -103,10 +136,12 @@ export default async function handler(req, res) {
   const phone = String(body.phone).trim();
   const subject = String(body.subject).trim();
   const content = String(body.content).trim();
-  const ipAddress = getClientIp(req);
   const formCountry = String(body.country || "").trim();
   const formSource = String(body.formSource || "contact").trim();
-  const location = await getLocationFromIp(ipAddress);
+  const lookedUpLocation = await getLocationFromIp(ipAddress);
+  const location = containsDisallowedMarkup(lookedUpLocation)
+    ? "Unknown"
+    : lookedUpLocation;
 
   const contactPayload = {
     name,
@@ -152,6 +187,12 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error("Contact email error:", error);
+
+    if (error?.code === "UNSAFE_CONTENT") {
+      return res.status(422).json({
+        message: "Please check the form details and try again.",
+      });
+    }
 
     return res.status(500).json({
       message: "Failed to submit contact form. Please try again later.",

@@ -2048,6 +2048,14 @@ span.rs-process-highlight {
   stroke: #e00000;
 }
 
+.rs-hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .rs-contact-form-card {
   position: relative;
   max-width: 100%;

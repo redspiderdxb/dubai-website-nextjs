@@ -1,7 +1,7 @@
 // components/contact/ContactInfoForm.js
 
 import { CALL_URL, CONTACT_PHONE, WHATSAPP_URL } from "@/lib/contact";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Button from "../ui/Button";
 import FormAlert from "../ui/FormAlert";
 import FormField from "../ui/FormField";
@@ -123,6 +123,7 @@ export default function ContactInfoForm({ data }) {
   });
 
   const [loading, setLoading] = useState(false);
+  const formLoadedAt = useRef(Date.now());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -158,6 +159,10 @@ export default function ContactInfoForm({ data }) {
         subject: `${formData.service} - ${formData.country}`,
         content: formData.comment.trim(),
         agree_terms_and_policy: formData.agree_terms_and_policy,
+        formLoadedAt: formLoadedAt.current,
+        rs_leave_blank: String(
+          new FormData(e.currentTarget).get("rs_leave_blank") || "",
+        ),
       };
 
       const response = await fetch("/api/contact", {
@@ -304,6 +309,17 @@ export default function ContactInfoForm({ data }) {
             <h3>{formTitle}</h3>
 
             <form onSubmit={handleSubmit} noValidate className="rs-contact-form">
+              <div className="rs-hp-field" aria-hidden="true">
+                <label htmlFor="contact-rs-leave-blank">Leave blank</label>
+                <input
+                  type="text"
+                  id="contact-rs-leave-blank"
+                  name="rs_leave_blank"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  defaultValue=""
+                />
+              </div>
               <div className="rs-contact-form-grid">
                 <FormField
                   id="country"

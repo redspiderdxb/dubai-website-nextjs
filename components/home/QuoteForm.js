@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Button from "../ui/Button";
 import FormAlert from "../ui/FormAlert";
 import FormField from "../ui/FormField";
@@ -89,6 +89,7 @@ export default function QuoteForm() {
   });
 
   const [loading, setLoading] = useState(false);
+  const formLoadedAt = useRef(Date.now());
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -131,6 +132,10 @@ export default function QuoteForm() {
         content,
         formSource: "quote",
         agree_terms_and_policy: formData.agree_terms_and_policy,
+        formLoadedAt: formLoadedAt.current,
+        rs_leave_blank: String(
+          new FormData(e.currentTarget).get("rs_leave_blank") || "",
+        ),
       };
 
       const response = await fetch("/api/contact", {
@@ -411,13 +416,17 @@ export default function QuoteForm() {
                     </div>
                   </div>
 
-                  <input
-                    name="hiddensecurity"
-                    value="7869045632"
-                    className="antispam"
-                    type="hidden"
-                    readOnly
-                  />
+                  <div className="rs-hp-field" aria-hidden="true">
+                    <label htmlFor="quote-rs-leave-blank">Leave blank</label>
+                    <input
+                      type="text"
+                      id="quote-rs-leave-blank"
+                      name="rs_leave_blank"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      defaultValue=""
+                    />
+                  </div>
                 </form>
               </div>
             </div>
