@@ -7,7 +7,7 @@ npm run dev
 
 yarn dev
 
-# or
+# o
 pnpm dev
 # or
 bun dev
