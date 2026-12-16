@@ -259,19 +259,11 @@ export default function FAQIndustries({ data }) {
               data-aos="fade-up"
               data-aos-delay="250"
             >
-              RedSpider is the <b> best web design agency in Dubai</b> with over
-              14 years of experience delivering high-performance digital
-              solutions. Our team combines technical expertise with strategic
-              thinking to build websites that are visually compelling,
-              user-friendly, and built for long-term growth.
+              Choosing the right website design company in Dubai is important for businesses that want a website they can depend on. At RedSpider, we combine creative design, technical expertise and practical business understanding to build websites that are easy to use, manage and develop further.
             </p>
 
             <p data-aos="fade-up" data-aos-delay="400">
-              With a strong foundation in UI/UX design and modern development
-              frameworks, we create secure, scalable, and performance-driven
-              websites tailored to each client's goals. Every project is managed
-              with transparency, structured workflows, and a commitment to
-              quality ensuring measurable business impact.
+              Our team pays attention to website structure, mobile usability, loading performance, security and content management. We follow a planned development process, maintain clear communication throughout the project and provide support based on the agreed project requirements.
             </p>
           </div>
         </div>

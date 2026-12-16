@@ -168,21 +168,15 @@ export default function AgencyPackages() {
                       </div>
 
                       <h2 className="rs-agency-heading">
-                        Websites Built Around Your Business
+                        Custom Website Design in Dubai for Your Business
                       </h2>
 
                       <p className="rs-lead">
-                        RedSpider is a trusted <b> Dubai web design company </b>{" "}
-                        and development partner for businesses across Dubai and
-                        the UAE. We build modern, fast websites that strengthen
-                        your online presence and help attract new customers.
+                        Every business has different website requirements. Our website design Dubai services focus on creating websites that reflect your brand, support your daily operations and make it easier for customers to connect with your business.
                       </p>
 
                       <p>
-                        From corporate sites and ecommerce platforms to custom
-                        web applications, our team focuses on design, usability
-                        and performance so your website works on every device
-                        and supports long-term growth.
+                        From corporate websites and online stores to property platforms and custom web applications, we plan each project according to its audience, functionality and business objectives. Our team considers navigation, content structure, responsive design, integrations and future website requirements before development begins.
                       </p>
 
                       <span className="rs-agency-list-label">SERVICES:</span>
@@ -309,19 +303,15 @@ export default function AgencyPackages() {
                       </div>
 
                       <h2 className="rs-agency-heading">
-                        Working With Businesses Across Dubai &amp; the UAE
+                        Web Design Services Across Dubai and the UAE
                       </h2>
 
                       <p className="rs-lead">
-                        RedSpider provides website design and development across
-                        Dubai, Sharjah and the wider UAE — for startups, SMEs
-                        and enterprises that need a stronger digital presence.
+                        RedSpider provides professional web design services in Dubai and across the UAE, helping businesses establish and improve their online presence. We work with startups, small and medium-sized businesses and established companies across different industries.
                       </p>
 
                       <p>
-                        Our team delivers modern, reliable websites built around
-                        your goals, so you can grow online with a partner that
-                        understands the local market.
+                        Our Dubai-based team supports clients in Dubai, Abu Dhabi, Sharjah, Ajman and other emirates. Whether you need a corporate website, an eCommerce platform or a custom web solution, we focus on understanding your business requirements and providing a suitable digital solution.
                       </p>
                     </div>
                   </div>
