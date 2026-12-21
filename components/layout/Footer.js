@@ -43,7 +43,7 @@ export default function Footer() {
       path: "/service/ecommerce-web-design-dubai",
     },
     {
-      name: "Real Estate Website Development",
+      name: "Real Estate Website Design",
       path: "/products/real-estate-portal",
     },
     {
