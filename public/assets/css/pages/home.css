@@ -11382,3 +11382,274 @@ contact us page */
 }
 
 }
+
+/* ==========================================
+   AREAS WE SERVE (homepage)
+   Brand dark + red treatment. Inner width and padding mirror
+   .rs-main-header .rs-header-inner in public/assets/css/main.css
+   (max-width 1325px, padding 0 15px).
+========================================== */
+
+.rs-areas-sec {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0;
+  background: linear-gradient(120deg, #070707 0%, #180303 45%, #070707 100%);
+  background-size: 200% 200%;
+  animation: rs-areas-shift 16s ease-in-out infinite alternate;
+  isolation: isolate;
+}
+
+@keyframes rs-areas-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.rs-areas-glow {
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+  opacity: 0.55;
+  animation: rs-areas-float 14s ease-in-out infinite alternate;
+}
+
+.rs-areas-glow--left {
+  top: -220px;
+  left: -160px;
+  background: radial-gradient(circle, rgba(222, 21, 21, 0.55), transparent 65%);
+}
+
+.rs-areas-glow--right {
+  right: -200px;
+  bottom: -240px;
+  background: radial-gradient(circle, rgba(255, 75, 75, 0.35), transparent 65%);
+  animation-delay: -6s;
+}
+
+@keyframes rs-areas-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(40px, -30px, 0) scale(1.08); }
+}
+
+.rs-areas-inner {
+  position: relative;
+  max-width: 1325px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.rs-areas-card {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 32px 36px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(222, 21, 21, 0.18), transparent 42%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.rs-areas-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 0 0 auto;
+  min-width: 270px;
+  padding-right: 34px;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.rs-areas-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d20000, #ff4b4b);
+  box-shadow: 0 10px 30px rgba(222, 21, 21, 0.45);
+  color: #fff;
+  font-size: 34px;
+}
+
+.rs-areas-icon i {
+  display: inline-block;
+  animation: rs-areas-spin 24s linear infinite;
+}
+
+.rs-areas-icon-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 75, 75, 0.55);
+  animation: rs-areas-spin 40s linear infinite reverse;
+}
+
+@keyframes rs-areas-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rs-areas-eyebrow {
+  margin: 0 0 6px;
+  color: #ff4b4b;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.rs-areas-title {
+  margin: 0;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rs-areas-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rs-areas-item {
+  display: flex;
+}
+
+.rs-areas-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: #f4f4f4;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: default;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.rs-areas-pill i {
+  color: #ff4b4b;
+  font-size: 15px;
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.rs-areas-pill:hover,
+.rs-areas-pill:focus-within {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #d20000, #ff4b4b);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(222, 21, 21, 0.4), 0 0 18px rgba(255, 75, 75, 0.35);
+}
+
+.rs-areas-pill:hover i {
+  color: #ffffff;
+  transform: scale(1.15);
+}
+
+@media (max-width: 991px) {
+  .rs-areas-sec {
+    padding: 56px 0;
+  }
+
+  .rs-areas-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 26px;
+  }
+
+  .rs-areas-head {
+    min-width: 0;
+    width: 100%;
+    padding-right: 0;
+    padding-bottom: 24px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 575px) {
+  .rs-areas-sec {
+    padding: 44px 0;
+  }
+
+  .rs-areas-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .rs-areas-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .rs-areas-title {
+    font-size: 24px;
+  }
+
+  .rs-areas-list {
+    gap: 10px;
+  }
+
+  .rs-areas-pill {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+}
+
+/* Reduced motion: keep the layout, drop reveals, spins, drifts and hover lifts. */
+@media (prefers-reduced-motion: reduce) {
+  .rs-areas-sec,
+  .rs-areas-glow,
+  .rs-areas-icon i,
+  .rs-areas-icon-ring {
+    animation: none !important;
+  }
+
+  .rs-areas-sec [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .rs-areas-pill,
+  .rs-areas-pill i {
+    transition: none !important;
+  }
+
+  .rs-areas-pill:hover,
+  .rs-areas-pill:focus-within {
+    transform: none !important;
+  }
+}

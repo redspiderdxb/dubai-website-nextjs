@@ -4,6 +4,7 @@ import Layout from "../components/layout/Layout";
 
 import Hero from "../components/home/Hero";
 import Services from "../components/home/Services";
+import AreasWeServe from "../components/home/AreasWeServe";
 import QuoteForm from "../components/home/QuoteForm";
 import Portfolio, { slimHomepageGalleries } from "../components/home/Portfolio";
 import About from "../components/home/About";
@@ -54,7 +55,7 @@ export default function Home({
 
   return (
     <>
-      <PageStyles href="/assets/css/pages/home.css?v=hero-grid-center" />
+      <PageStyles href="/assets/css/pages/home.css?v=areas-we-serve-2" />
       <SEO
         {...seo}
         pageSchema={homepageSchema["@graph"]}
@@ -91,6 +92,8 @@ export default function Home({
           initialBlogPosts={initialBlogPosts}
           googleReviews={googleReviews}
         />
+
+        <AreasWeServe />
 
         <FAQIndustries data={homepageData} />
 
