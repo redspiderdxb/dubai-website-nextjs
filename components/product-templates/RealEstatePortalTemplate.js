@@ -15,12 +15,8 @@ export default function RealEstatePortalTemplate({ data }) {
     content,
     image,
     hero_title,
-    hero_subtitle,
-    hero_description,
     hero_image,
     hero_background,
-    intro_small_heading,
-    intro_main_heading,
     intro_description,
     intro_image,
     cta_title,
@@ -160,8 +156,6 @@ export default function RealEstatePortalTemplate({ data }) {
   // ============================================
 
   const heroTitle = hero_title || name || "Our Services";
-  const heroSubtitle = hero_subtitle || "";
-  const heroDesc = hero_description || description || "";
   const backgroundImage = hero_background || hero_image || "";
 
   // ============================================
@@ -216,25 +210,13 @@ export default function RealEstatePortalTemplate({ data }) {
           <div className="row align-items-center">
             <div className="col-lg-12" data-aos="fade-right">
               <div className="rs-process-title-sec">
-                <h1 className="rs-process-title mb-3">
-                  Real Estate Website Design
-                  {heroSubtitle && (
-                    <span className="rs-process-highlight">
-                      Company in Dubai
-                      <svg
-                        className="rs-process-underline"
-                        viewBox="0 0 320 22"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                        focusable="false"
-                      >
-                        <path d="M5 16 C70 8,130 20,195 13 S270 10,315 14" />
-                      </svg>
-                    </span>
-                  )}
-                </h1>
+                <h1 className="rs-process-title mb-3">Real Estate Web Design Dubai</h1>
 
-                {heroDesc && <p className="rs-process-text mb-3">{heroDesc}</p>}
+                <p className="rs-process-text mb-3">
+                  Showcase your property projects with professional real estate
+                  web design Dubai that helps attract buyers, generate leads and
+                  grow your real estate business.
+                </p>
               </div>
             </div>
           </div>
@@ -297,34 +279,34 @@ export default function RealEstatePortalTemplate({ data }) {
               <div className="rs-best-content">
                 <div className="title-wrap">
                   <span className="re-label">
-                    {intro_small_heading || "Real Estate Web Solutions"}
+                    Real Estate Web Solutions
                   </span>
 
                   <h3>
-                    {intro_main_heading ||
-                      "Real Estate Website Solutions in Dubai"}
+                    Custom Real Estate Website Design Solutions
                   </h3>
                 </div>
 
                 <p>
-                  Looking for a powerful real estate website? As a leading
-                  <b> Dubai real estate website design company,</b> we create
+                  Looking for a powerful real estate website? As a leading{" "}
+                  <b>Dubai real estate website design company,</b> we create
                   websites that help you sell faster and manage more easily. We
-                  specialize in custom solutions that connect property
-                  developers, agents, and buyers through clean layouts, quick
-                  search tools, and mobile-friendly pages.
+                  specialise in custom solutions that connect property
+                  developers, agents and buyers through clean layouts, quick
+                  search tools and mobile-friendly pages.
                 </p>
 
                 <p>
                   Our CRM-based websites make it simple to manage listings,
-                  capture leads, and grow your business online. Designed to fit
-                  different property businesses across the UAE.
+                  capture leads and grow your business online. These websites
+                  are designed to fit different property businesses across the
+                  UAE.
                 </p>
 
                 <p>
-                  We focus on websites that look great and perform even better.
-                  Let's build your property website - simple, smart, and built
-                  to convert.
+                  As a real estate website design company Dubai, we focus on
+                  websites that look great and perform even better. Let's build
+                  your property website - simple, smart and built to convert.
                 </p>
               </div>
             </div>
@@ -823,15 +805,15 @@ export default function RealEstatePortalTemplate({ data }) {
               <p>
                 Every real estate business is unique and may have different
                 requirements. A professional website can become an effective
-                promotional tool for branding, audience engagement, and sales.
+                promotional tool for branding, audience engagement and sales.
               </p>
 
               <p>
-                We offer top-tier <b> real estate website design Dubai </b> to
-                create custom websites that showcase property listings to
-                potential buyers. With immersive 360 tours and user-friendly
-                galleries, visitors can explore properties and understand what
-                you offer.
+                We offer professional <b>real estate website design in Dubai</b>{" "}
+                to create custom websites that showcase property listings to
+                potential buyers. With interactive 360-degree tours and
+                user-friendly galleries, visitors can explore properties and
+                understand what you offer.
               </p>
 
               <p>
