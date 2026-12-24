@@ -35,7 +35,7 @@ export default function Portfolio({
 
   return (
     <Layout>
-      <PageStyles href="/assets/css/pages/portfolio.css?v=portfolio-video-thumbs-1" />
+      <PageStyles href="/assets/css/pages/portfolio.css?v=portfolio-case-study-4" />
 
       <SEO
         {...seoData}

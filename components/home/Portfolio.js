@@ -214,7 +214,7 @@ const normalizeText = (value) => {
    2. Dome International
    3. Arenco Logistics
    4. Pixium
-   5. BOJ
+   5. Jewellery
 
    These are selected by their existing portfolio URL.
    All other project data remains untouched.
@@ -257,8 +257,8 @@ const selectHomepageProjects = (projects) => {
       names: ["pixium"],
     },
     {
-      url: "http://boj.rsworkspace.net/",
-      names: ["boj"],
+      url: "https://jewellery2.rsworkspace.net/",
+      names: ["jewellery"],
     },
   ];
 

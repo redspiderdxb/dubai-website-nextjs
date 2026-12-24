@@ -28,13 +28,12 @@
         { "@type": "ListItem", "position": 3, "name": "DSQ Real Estate - V2", "url": "https://www.dsqrealestate.ae/" },
         { "@type": "ListItem", "position": 4, "name": "Novaar Contracting Company", "url": "https://lp.rsworkspace.com/Novaar/index.html" },
         { "@type": "ListItem", "position": 5, "name": "SPACE & PLACE REAL ESTATE LLC", "url": "https://www.spaceandplace.ae/" },
-        { "@type": "ListItem", "position": 6, "name": "Mansion Edition Real Estate", "url": "https://mansionedition.ae/" },
-        { "@type": "ListItem", "position": 7, "name": "Val By Kasco", "url": "https://val-bykasco.com/" },
-        { "@type": "ListItem", "position": 8, "name": "Offplan Project Landing Page 2", "url": "https://lp.rsworkspace.com/2/" },
-        { "@type": "ListItem", "position": 9, "name": "Offplan Project Landing Page 1", "url": "https://lp.rsworkspace.com/1/" },
-        { "@type": "ListItem", "position": 10, "name": "VV Tobacco LLC", "url": "https://www.vvtobacco.com/" },
-        { "@type": "ListItem", "position": 11, "name": "Square Stone Properties LLC", "url": "https://www.squarestone.ae/" },
-        { "@type": "ListItem", "position": 12, "name": "Pixium Mobile", "url": "https://www.pixium.rsworkspace.com/" }
+        { "@type": "ListItem", "position": 6, "name": "Val By Kasco", "url": "https://val-bykasco.com/" },
+        { "@type": "ListItem", "position": 7, "name": "Offplan Project Landing Page 2", "url": "https://lp.rsworkspace.com/2/" },
+        { "@type": "ListItem", "position": 8, "name": "Offplan Project Landing Page 1", "url": "https://lp.rsworkspace.com/1/" },
+        { "@type": "ListItem", "position": 9, "name": "VV Tobacco LLC", "url": "https://www.vvtobacco.com/" },
+        { "@type": "ListItem", "position": 10, "name": "Square Stone Properties LLC", "url": "https://www.squarestone.ae/" },
+        { "@type": "ListItem", "position": 11, "name": "Pixium Mobile", "url": "https://www.pixium.rsworkspace.com/" }
       ]
     }
   ]

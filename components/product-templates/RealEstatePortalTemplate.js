@@ -126,12 +126,6 @@ export default function RealEstatePortalTemplate({ data }) {
       link: "https://www.kascodevelopments.com/",
     },
     {
-      title: "Mansion Edition Real Estate",
-      category: "Luxury Real Estate - Offplan Projects",
-      image: "portfolio/app-3.webp",
-      link: "https://www.mansionedition.ae/",
-    },
-    {
       title: "SPACE & PLACE REAL ESTATE LLC",
       category: "Real Estate Broker Website",
       image: "portfolio/books-1.webp",

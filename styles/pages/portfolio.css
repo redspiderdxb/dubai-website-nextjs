@@ -637,7 +637,10 @@
   min-width: 0;
 }
 
+/* Always one line: takes the width left by the button, long names end with "..." */
 #portfolio .portfolio-card-title {
+  flex: 0 1 auto;
+  min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
   color: rgba(0, 0, 0, 0.7) !important;
@@ -656,36 +659,77 @@
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 14px;
+  border: 1px solid rgba(222, 21, 21, 0.6);
+  border-radius: 999px;
   background: #fff !important;
-  border: 1px solid #ddd;
-  color: #333 !important;
-  line-height: 0;
+  color: #de1515 !important;
+  font-size: 13px;
+  font-weight: 600 !important;
+  letter-spacing: 0.1px;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   transition:
-    color 0.2s ease,
-    background 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 #portfolio .portfolio-card-title-link-icon {
   display: block;
-  width: 16px;
-  height: 16px;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s ease;
 }
 
 #portfolio .portfolio-card-title-link:hover,
 #portfolio .portfolio-card-title-link:focus-visible {
-  color: #111 !important;
-  background: #f7f7f7 !important;
-  border-color: #c8c8c8;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  color: #b40000 !important;
+  background: #fdeeee !important;
+  border-color: #de1515;
+  box-shadow: 0 5px 14px rgba(222, 21, 21, 0.18);
   transform: translateY(-1px);
+}
+
+#portfolio .portfolio-card-title-link:hover .portfolio-card-title-link-icon,
+#portfolio .portfolio-card-title-link:focus-visible .portfolio-card-title-link-icon {
+  transform: translate(1.5px, -1.5px);
+}
+
+#portfolio .portfolio-card-title-link:focus-visible {
+  outline: 2px solid #de1515;
+  outline-offset: 2px;
+}
+
+/* "View Case Study" button (plus store icons on app cards), always beside the
+   title on the same row. It never shrinks; only the title gives way. */
+#portfolio .portfolio-card-heading-links {
+  display: flex;
+  align-items: center;
+  flex: 1 0 auto;
+  gap: 10px;
+  height: 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #portfolio .portfolio-card-title-link,
+  #portfolio .portfolio-card-title-link-icon {
+    transition: none;
+  }
+
+  #portfolio .portfolio-card-title-link:hover,
+  #portfolio .portfolio-card-title-link:focus-visible,
+  #portfolio .portfolio-card-title-link:hover .portfolio-card-title-link-icon,
+  #portfolio .portfolio-card-title-link:focus-visible .portfolio-card-title-link-icon {
+    transform: none;
+  }
 }
 
 #portfolio .portfolio-content {
@@ -1023,14 +1067,8 @@
     font-size: 22px;
   }
 
-  #portfolio .portfolio-card-title-link {
-    width: 32px;
+  #portfolio .portfolio-card-heading-links {
     height: 32px;
-  }
-
-  #portfolio .portfolio-card-title-link-icon {
-    width: 14px;
-    height: 14px;
   }
 
   #portfolio .portfolio-info h3 {

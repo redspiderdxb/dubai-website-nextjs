@@ -374,6 +374,15 @@ const STATIC_FEATURED_PORTFOLIO_PROJECTS = [
     project_url: "https://silkor-uae.vercel.app/index.html",
   },
   {
+    id: "static-amani-travel",
+    name: "AMANI Travel",
+    slug: "amani-travel",
+    description: "Travel Website",
+    image: "/assets/img/portfolio/amani-travels-thumb.webp",
+    fullImage: "/assets/img/portfolio/amani-travels.webp",
+    project_url: "https://amani-travels.vercel.app/",
+  },
+  {
     id: "static-thrifty-uae",
     name: "Thrifty UAE",
     slug: "thrifty-uae",
@@ -484,25 +493,30 @@ function applyPinnedOrder(projects) {
   ];
 }
 
-// Moves one project to a fixed 0-based index in an already ordered list.
-// Returns the list unchanged if the project is absent or the index is out of range.
-function placeProjectAtIndex(projects, id, index) {
-  const currentIndex = projects.findIndex(
-    (project) => Number(project.id) === id,
+// Fixed positions in the default Websites view (CMS gallery IDs, 24 cards per page).
+// Keep this list in ascending index order.
+const FIXED_PORTFOLIO_POSITIONS = [
+  { id: 235, index: 24 }, // Page 2, position 1
+  { id: 182, index: 48 }, // Makyee: Page 3, position 1
+  { id: 177, index: 49 }, // AWP: Page 3, position 2
+];
+
+// Moves projects to fixed 0-based indexes in an already ordered list. All other
+// projects keep their order. A project that is absent, or whose index is out of
+// range, is left where it was.
+function placeProjectsAtIndexes(projects, positions) {
+  const placed = positions
+    .map(({ id, index }) => ({
+      index,
+      project: projects.find((project) => Number(project.id) === id),
+    }))
+    .filter(({ index, project }) => project && index < projects.length);
+
+  const next = projects.filter(
+    (project) => !placed.some((item) => item.project === project),
   );
 
-  if (
-    currentIndex === -1 ||
-    currentIndex === index ||
-    index >= projects.length
-  ) {
-    return projects;
-  }
-
-  const next = projects.slice();
-  const [project] = next.splice(currentIndex, 1);
-
-  next.splice(index, 0, project);
+  placed.forEach(({ index, project }) => next.splice(index, 0, project));
 
   return next;
 }
@@ -1210,10 +1224,10 @@ export default function PortfolioGrid({
         ),
       ];
 
-      // Default view only (no search): CMS 235 at Page 2, position 1 (index 24)
+      // Default view only (no search): projects with a fixed page and position
       return normalizedSearch
         ? pinnedOrder
-        : placeProjectAtIndex(pinnedOrder, 235, 24);
+        : placeProjectsAtIndexes(pinnedOrder, FIXED_PORTFOLIO_POSITIONS);
     }
 
     return matchedProjects;
@@ -1629,45 +1643,8 @@ export default function PortfolioGrid({
               >
                 <div className="portfolio-card-heading">
                   <p className="portfolio-card-title">{project.title}</p>
-                  {storeLinks ? (
-                    <div className="portfolio-store-links">
-                      {storeLinks.ios && (
-                        <a
-                          href={storeLinks.ios}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="portfolio-store-link"
-                          title={`Download ${storeLinks.name} on Apple App Store`}
-                          aria-label={`Download ${storeLinks.name} on Apple App Store`}
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          <img
-                            src="/assets/img/store/app-store.svg"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                        </a>
-                      )}
-                      {storeLinks.android && (
-                        <a
-                          href={storeLinks.android}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="portfolio-store-link"
-                          title={`Download ${storeLinks.name} on Google Play`}
-                          aria-label={`Download ${storeLinks.name} on Google Play`}
-                          onClick={(event) => event.stopPropagation()}
-                        >
-                          <img
-                            src="/assets/img/store/google-play.svg"
-                            alt=""
-                            aria-hidden="true"
-                          />
-                        </a>
-                      )}
-                    </div>
-                  ) : (
-                    hasProjectLink && (
+                  <div className="portfolio-card-heading-links">
+                    {hasProjectLink && (
                       <a
                         href={project.link}
                         target="_blank"
@@ -1677,19 +1654,17 @@ export default function PortfolioGrid({
                         title={
                           project.isYoutube
                             ? `Open ${project.title} on YouTube`
-                            : `Visit ${project.title} website`
-                        }
-                        aria-label={
-                          project.isYoutube
-                            ? `Open ${project.title} on YouTube`
-                            : `Visit ${project.title} website`
+                            : storeLinks
+                              ? `View ${project.title}`
+                              : `Visit ${project.title} website`
                         }
                       >
+                        View Case Study
                         <svg
                           className="portfolio-card-title-link-icon"
                           viewBox="0 0 24 24"
-                          width="16"
-                          height="16"
+                          width="14"
+                          height="14"
                           aria-hidden="true"
                           focusable="false"
                         >
@@ -1699,8 +1674,46 @@ export default function PortfolioGrid({
                           />
                         </svg>
                       </a>
-                    )
-                  )}
+                    )}
+                    {storeLinks && (
+                      <div className="portfolio-store-links">
+                        {storeLinks.ios && (
+                          <a
+                            href={storeLinks.ios}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="portfolio-store-link"
+                            title={`Download ${storeLinks.name} on Apple App Store`}
+                            aria-label={`Download ${storeLinks.name} on Apple App Store`}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <img
+                              src="/assets/img/store/app-store.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </a>
+                        )}
+                        {storeLinks.android && (
+                          <a
+                            href={storeLinks.android}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="portfolio-store-link"
+                            title={`Download ${storeLinks.name} on Google Play`}
+                            aria-label={`Download ${storeLinks.name} on Google Play`}
+                            onClick={(event) => event.stopPropagation()}
+                          >
+                            <img
+                              src="/assets/img/store/google-play.svg"
+                              alt=""
+                              aria-hidden="true"
+                            />
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div
