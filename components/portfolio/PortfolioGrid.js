@@ -356,6 +356,15 @@ const STATIC_FEATURED_PORTFOLIO_PROJECTS = [
     project_url: "https://www.alwahaclinic.ae/",
   },
   {
+    id: "static-sphiria-dubai",
+    name: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
+    slug: "sphiria-dubai",
+    description: "Real Estate Website",
+    image: "/assets/img/portfolio/sphiria-uae-thumb.webp",
+    fullImage: "/assets/img/portfolio/sphiria-uae.webp",
+    project_url: "https://sphiria-2.vercel.app/",
+  },
+  {
     id: "static-silkor-uae",
     name: "Silkor UAE",
     slug: "silkor-uae",

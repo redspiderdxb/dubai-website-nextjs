@@ -33,15 +33,6 @@ const fallbackProjects = [
     link: "https://www.kascodevelopments.com/",
   },
   {
-    id: "fallback-3",
-    title: "Mansion Edition Real Estate",
-    name: "Mansion Edition Real Estate",
-    category: "Luxury Real Estate - Offplan Projects",
-    description: "",
-    image: "/assets/img/portfolio/app-3.webp",
-    link: "https://www.mansionedition.ae/",
-  },
-  {
     id: "fallback-4",
     title: "SPACE & PLACE REAL ESTATE LLC",
     name: "SPACE & PLACE REAL ESTATE LLC",
@@ -219,16 +210,28 @@ const normalizeText = (value) => {
 
    HOMEPAGE TARGET:
 
-   1. Mansion Edition
-   2. Fogo de Chão
-   3. Dome International
-   4. Arenco Logistics
-   5. Pixium
-   6. BOJ
+   1. Fogo de Chão
+   2. Dome International
+   3. Arenco Logistics
+   4. Pixium
+   5. BOJ
 
    These are selected by their existing portfolio URL.
    All other project data remains untouched.
    ========================================================= */
+
+/* Static project shown first on the homepage portfolio (not from the CMS). */
+const HOMEPAGE_STATIC_PROJECTS = [
+  {
+    id: "static-sphiria-dubai",
+    title: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
+    name: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
+    description: "Real Estate Website",
+    category: "Real Estate Website",
+    image: "/assets/img/portfolio/sphiria-uae-thumb.webp",
+    link: "https://sphiria-2.vercel.app/",
+  },
+];
 
 const selectHomepageProjects = (projects) => {
   if (!Array.isArray(projects) || projects.length === 0) {
@@ -237,10 +240,6 @@ const selectHomepageProjects = (projects) => {
 
   /* Match by host and/or name so CMS URL path/protocol variants still resolve. */
   const targets = [
-    {
-      url: "https://mansionedition.ae/",
-      names: ["mansion edition"],
-    },
     {
       url: "https://fogodechao.com/",
       names: ["fogo de chao", "fogo de chão"],
@@ -424,6 +423,8 @@ export default function Portfolio({ initialGalleries = [] }) {
   } else {
     projects = fallbackProjects;
   }
+
+  projects = [...HOMEPAGE_STATIC_PROJECTS, ...projects];
 
   /* =========================================
      LIGHTBOX SLIDES
