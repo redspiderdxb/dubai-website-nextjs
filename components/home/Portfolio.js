@@ -224,8 +224,8 @@ const normalizeText = (value) => {
 const HOMEPAGE_STATIC_PROJECTS = [
   {
     id: "static-sphiria-dubai",
-    title: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
-    name: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
+    title: "SPHIRIA Dubai – Real Estate",
+    name: "SPHIRIA Dubai – Real Estate",
     description: "Real Estate Website",
     category: "Real Estate Website",
     image: "/assets/img/portfolio/sphiria-uae-thumb.webp",

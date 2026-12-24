@@ -357,7 +357,7 @@ const STATIC_FEATURED_PORTFOLIO_PROJECTS = [
   },
   {
     id: "static-sphiria-dubai",
-    name: "SPHIRIA Dubai – Real Estate, Fit-Out & Property Management",
+    name: "SPHIRIA Dubai – Real Estate",
     slug: "sphiria-dubai",
     description: "Real Estate Website",
     image: "/assets/img/portfolio/sphiria-uae-thumb.webp",
