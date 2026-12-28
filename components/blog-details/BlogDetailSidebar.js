@@ -66,6 +66,14 @@ export default function BlogDetailSidebar({ post }) {
 
   const sidebarRef = useRef(null);
 
+  const boxRef = useRef(null);
+
+  const navRef = useRef(null);
+
+  const trackRef = useRef(null);
+
+  const thumbRef = useRef(null);
+
   /* ===================================================
      HEADINGS
   ================================================== */
@@ -189,7 +197,11 @@ export default function BlogDetailSidebar({ post }) {
       if (scrollTop >= maxScroll) {
         sidebar.style.position = "absolute";
 
-        sidebar.style.top = `${layout.offsetHeight - sidebarHeight}px`;
+        // Anchor to the bottom of the article column (not a measured top),
+        // so the TOC can never extend past the article into Related Insights.
+        sidebar.style.top = "";
+
+        sidebar.style.bottom = "0";
 
         sidebar.style.left = "0";
 
@@ -255,6 +267,17 @@ export default function BlogDetailSidebar({ post }) {
 
     window.addEventListener("resize", handleResize);
 
+    /* Re-measure when the TOC or article height changes (fonts, content) */
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => window.requestAnimationFrame(updateSidebar))
+        : null;
+
+    if (resizeObserver) {
+      resizeObserver.observe(sidebar);
+      resizeObserver.observe(layout);
+    }
+
     /* =================================================
        CLEANUP
     ================================================= */
@@ -263,6 +286,8 @@ export default function BlogDetailSidebar({ post }) {
       window.removeEventListener("scroll", handleScroll);
 
       window.removeEventListener("resize", handleResize);
+
+      resizeObserver?.disconnect();
 
       resetSidebar();
     };
@@ -307,6 +332,115 @@ export default function BlogDetailSidebar({ post }) {
   }, [headings]);
 
   /* ===================================================
+     KEEP ACTIVE ITEM VISIBLE INSIDE THE TOC
+     (scrolls only the TOC list, never the page)
+  ================================================== */
+
+  useEffect(() => {
+    const nav = sidebarRef.current?.querySelector(".rs-toc-nav");
+
+    const active = nav?.querySelector(".rs-toc-item.active");
+
+    if (!nav || !active || nav.scrollHeight <= nav.clientHeight) return;
+
+    const a = active.getBoundingClientRect();
+
+    const n = nav.getBoundingClientRect();
+
+    if (a.top < n.top) {
+      nav.scrollTop -= n.top - a.top + 8;
+    } else if (a.bottom > n.bottom) {
+      nav.scrollTop += a.bottom - n.bottom + 8;
+    }
+  }, [activeId]);
+
+  /* ===================================================
+     THIN TOC SCROLL INDICATOR
+     Native scrollbar is hidden (CSS). A 3px red thumb
+     fades in on hover or scroll and hides after a delay.
+     Touch devices keep native touch scrolling, no thumb.
+  ================================================== */
+
+  useEffect(() => {
+    const box = boxRef.current;
+    const nav = navRef.current;
+    const track = trackRef.current;
+    const thumb = thumbRef.current;
+
+    if (!box || !nav || !track || !thumb) return;
+
+    if (window.matchMedia("(hover: none)").matches) return;
+
+    let hideTimer = null;
+
+    const show = () => {
+      clearTimeout(hideTimer);
+      box.classList.add("is-scroll-visible");
+    };
+
+    const hideAfter = (delay) => {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        box.classList.remove("is-scroll-visible");
+      }, delay);
+    };
+
+    const update = () => {
+      const max = nav.scrollHeight - nav.clientHeight;
+
+      if (max <= 1) {
+        box.classList.remove("is-scrollable");
+        return;
+      }
+
+      box.classList.add("is-scrollable");
+
+      const trackTop = nav.offsetTop + 6;
+      const trackHeight = nav.clientHeight - 12;
+      const thumbHeight = Math.max(36, (nav.clientHeight / nav.scrollHeight) * trackHeight);
+      const thumbTop = (nav.scrollTop / max) * (trackHeight - thumbHeight);
+
+      track.style.top = `${trackTop}px`;
+      track.style.height = `${trackHeight}px`;
+      thumb.style.height = `${thumbHeight}px`;
+      thumb.style.transform = `translateY(${thumbTop}px)`;
+    };
+
+    const onScroll = () => {
+      update();
+      show();
+      hideAfter(900);
+    };
+
+    const onEnter = () => {
+      update();
+      show();
+    };
+
+    const onLeave = () => hideAfter(600);
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(update)
+        : null;
+
+    nav.addEventListener("scroll", onScroll, { passive: true });
+    box.addEventListener("mouseenter", onEnter);
+    box.addEventListener("mouseleave", onLeave);
+    resizeObserver?.observe(nav);
+
+    update();
+
+    return () => {
+      clearTimeout(hideTimer);
+      nav.removeEventListener("scroll", onScroll);
+      box.removeEventListener("mouseenter", onEnter);
+      box.removeEventListener("mouseleave", onLeave);
+      resizeObserver?.disconnect();
+    };
+  }, [headings.length]);
+
+  /* ===================================================
      CLICK
   ================================================== */
 
@@ -338,7 +472,7 @@ export default function BlogDetailSidebar({ post }) {
 
   return (
     <aside ref={sidebarRef} className="rs-blog-sidebar">
-      <div className="rs-blog-toc">
+      <div className="rs-blog-toc" ref={boxRef}>
         {/* TITLE */}
 
         <div className="rs-toc-title">
@@ -352,7 +486,7 @@ export default function BlogDetailSidebar({ post }) {
         {/* NAVIGATION */}
 
         {headings.length > 0 ? (
-          <nav className="rs-toc-nav">
+          <nav className="rs-toc-nav" ref={navRef}>
             {headings.map((heading) => (
               <a
                 key={heading.id}
@@ -370,6 +504,12 @@ export default function BlogDetailSidebar({ post }) {
           </nav>
         ) : (
           <div className="rs-toc-empty">Article sections</div>
+        )}
+
+        {headings.length > 0 && (
+          <div className="rs-toc-track" aria-hidden="true" ref={trackRef}>
+            <div className="rs-toc-thumb" ref={thumbRef}></div>
+          </div>
         )}
       </div>
     </aside>

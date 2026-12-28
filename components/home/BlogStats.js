@@ -82,7 +82,7 @@ export default function BlogStats({
           <div className="rs-home-blog__grid">
             {blogPosts.length > 0 ? (
               blogPosts.map((post, index) => {
-                const href = `/blog/${post.slug || post.id}`;
+                const href = `/blog/${post.slug || post.id}/`;
                 const imageUrl =
                   getImageUrl(post.image) || "/assets/img/blog/blog-1.webp";
 

@@ -9,9 +9,15 @@ import BlogCTA from "../components/blog/BlogCTA";
 
 import blogSchema from "../lib/schema/blog.json";
 
+// Also rendered by pages/blog/page/[page].js for page 2 onwards.
 export default function Blog({ posts, pagination }) {
+  const page = Number(pagination?.current_page) || 1;
+
   const seoData = {
-    title: "Blog - Web Design & Digital Marketing Insights | RedSpider",
+    title:
+      page > 1
+        ? `Blog - Web Design & Digital Marketing Insights - Page ${page} | RedSpider`
+        : "Blog - Web Design & Digital Marketing Insights | RedSpider",
 
     description:
       "Explore expert insights on web design, SEO, e-commerce, and digital marketing trends in Dubai and the UAE — from RedSpider's blog.",
@@ -19,7 +25,10 @@ export default function Blog({ posts, pagination }) {
     keywords:
       "web design blog, development insights, redspider blog, digital marketing tips",
 
-    canonical: "https://www.redspider.ae/blog/",
+    canonical:
+      page > 1
+        ? `https://www.redspider.ae/blog/page/${page}/`
+        : "https://www.redspider.ae/blog/",
 
     image: "https://www.redspider.ae/blog-og-image.jpg",
 

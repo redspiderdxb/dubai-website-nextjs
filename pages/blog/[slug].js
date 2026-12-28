@@ -29,9 +29,43 @@ const STANDALONE_BLOG_SCHEMAS = {
     blogTopAppsForJobSearchSchema["@graph"],
 };
 
+/* Fixed Related Insights for specific articles, in display order.
+   Each slug is an existing CMS record fetched at build/ISR time. */
+const RELATED_POST_OVERRIDES = {
+  "top-it-companies-in-dubai": [
+    "how-it-companies-in-the-uae-support-business-scaling",
+    "what-to-expect-from-a-modern-it-company-in-dubai-today",
+    "choosing-dubai-technology-companies-for-growth",
+    "the-growing-demand-for-reliable-it-services-in-dubai",
+  ],
+};
+
 /* =====================================================
    RELATED INSIGHTS
 ===================================================== */
+
+/* Original publish date (CMS created_at). updated_at is never used.
+   Returns nothing when the date is missing or invalid, so no wrong date shows. */
+function RelatedDate({ value, className }) {
+  if (!value) return null;
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return null;
+
+  const label = date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  return (
+    <time className={className} dateTime={date.toISOString()}>
+      {label}
+    </time>
+  );
+}
 
 function RelatedInsights({ posts = [] }) {
   const relatedPosts = posts.filter(Boolean).slice(0, 4);
@@ -52,16 +86,9 @@ function RelatedInsights({ posts = [] }) {
 
         <div className="rs-related-heading">
           <div className="rs-related-heading-inner">
-            <div className="rs-related-kicker">
-              <span className="rs-related-kicker-line"></span>
-              <span>LATEST INSIGHTS</span>
-            </div>
-
             <div className="rs-related-title">
-              Related <strong>Insights</strong>
+              Related <strong>Blog Posts</strong>
             </div>
-
-            <p>More ideas for websites, portals and growth.</p>
           </div>
         </div>
 
@@ -76,7 +103,7 @@ function RelatedInsights({ posts = [] }) {
 
           {featured && (
             <Link
-              href={`/blog/${featured.slug}`}
+              href={`/blog/${featured.slug}/`}
               className="rs-related-featured"
             >
               <div className="rs-related-image">
@@ -99,6 +126,11 @@ function RelatedInsights({ posts = [] }) {
                   {featured.title || featured.name || "Related Article"}
                 </div>
 
+                <RelatedDate
+                  value={featured.created_at}
+                  className="rs-related-date rs-related-date--light"
+                />
+
                 <p>
                   {featured.description ||
                     "Discover useful insights, strategies and ideas."}
@@ -120,7 +152,7 @@ function RelatedInsights({ posts = [] }) {
             {sidePosts.map((item, index) => (
               <Link
                 key={item.id || item.slug || index}
-                href={`/blog/${item.slug}`}
+                href={`/blog/${item.slug}/`}
                 className="rs-related-small"
               >
                 <div className="rs-related-small-image">
@@ -142,6 +174,11 @@ function RelatedInsights({ posts = [] }) {
                   <div className="rs-related-small-title">
                     {item.title || item.name || "Related Article"}
                   </div>
+
+                  <RelatedDate
+                    value={item.created_at}
+                    className="rs-related-date"
+                  />
                 </div>
               </Link>
             ))}
@@ -153,7 +190,7 @@ function RelatedInsights({ posts = [] }) {
       ================================================= */}
 
         <div className="rs-related-more">
-          <Link href="/blog">
+          <Link href="/blog/">
             View More
             <i className="bi bi-arrow-right"></i>
           </Link>
@@ -327,13 +364,32 @@ export async function getStaticProps({ params }) {
        RELATED POSTS
     ================================================= */
 
-    const result = await fetchPosts(1);
+    const pinnedSlugs = RELATED_POST_OVERRIDES[params.slug];
 
-    const allPosts = Array.isArray(result?.posts) ? result.posts : [];
+    let recentPosts;
 
-    const recentPosts = allPosts
-      .filter((item) => String(item.id) !== String(post.id))
-      .slice(0, 4);
+    if (pinnedSlugs) {
+      const pinnedPosts = await Promise.all(
+        pinnedSlugs.map((slug) =>
+          fetchPostBySlug(slug).catch((error) => {
+            console.error(`RELATED POST ERROR (${slug}):`, error);
+            return null;
+          }),
+        ),
+      );
+
+      recentPosts = pinnedPosts
+        .filter((item) => item && String(item.id) !== String(post.id))
+        .slice(0, 4);
+    } else {
+      const result = await fetchPosts(1);
+
+      const allPosts = Array.isArray(result?.posts) ? result.posts : [];
+
+      recentPosts = allPosts
+        .filter((item) => String(item.id) !== String(post.id))
+        .slice(0, 4);
+    }
 
     /* =================================================
        RETURN

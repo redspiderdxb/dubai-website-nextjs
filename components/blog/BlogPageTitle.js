@@ -21,7 +21,7 @@ export default function BlogPageTitle({ title, breadcrumb = true }) {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/blog">Blog</Link>
+                <Link href="/blog/">Blog</Link>
               </li>
               <li className="current">{pageTitle}</li>
             </ol>

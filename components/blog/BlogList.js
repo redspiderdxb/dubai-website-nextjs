@@ -1,6 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
+// Page 1 lives at /blog/; every other page has its own URL.
+const getPageHref = (page) => (page <= 1 ? "/blog/" : `/blog/page/${page}/`);
 
 export default function BlogList({ posts = [], pagination = {} }) {
   const POSTS_PER_PAGE = 10;
@@ -31,13 +34,10 @@ export default function BlogList({ posts = [], pagination = {} }) {
     });
   };
 
-  const [blogPosts, setBlogPosts] = useState(() => sortLatestFirst(posts));
+  // The page URL decides which posts are shown.
+  const blogPosts = useMemo(() => sortLatestFirst(posts), [posts]);
 
-  const [paginationData, setPaginationData] = useState(pagination || {});
-
-  const [currentPage, setCurrentPage] = useState(pagination?.current_page || 1);
-
-  const [loading, setLoading] = useState(false);
+  const currentPage = Number(pagination?.current_page) || 1;
 
   /*
    * All blog posts used only for category filtering.
@@ -50,7 +50,15 @@ export default function BlogList({ posts = [], pagination = {} }) {
   // UI active category only
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const totalPages = Number(paginationData?.last_page) || 1;
+  const totalPages = Number(pagination?.last_page) || 1;
+
+  // Moving to another page always shows all of its posts.
+  const [shownPage, setShownPage] = useState(currentPage);
+
+  if (shownPage !== currentPage) {
+    setShownPage(currentPage);
+    setActiveCategory("All");
+  }
 
   /*
    * Load all blog posts once in the background.
@@ -134,40 +142,56 @@ export default function BlogList({ posts = [], pagination = {} }) {
     setActiveCategory(category);
   };
 
-  const handlePageChange = async (page) => {
-    if (page < 1 || page > totalPages || page === currentPage || loading) {
+  /*
+   * After a pagination click, scroll to the posts. Browser back/forward is
+   * left alone so the browser can restore its own scroll position.
+   */
+  const scrollToPosts = useRef(false);
+
+  const handlePageNavigate = (page) => {
+    scrollToPosts.current = page !== currentPage;
+  };
+
+  useEffect(() => {
+    if (!scrollToPosts.current) {
       return;
     }
 
-    try {
-      setLoading(true);
+    scrollToPosts.current = false;
 
-      const response = await fetch(`/api/blog?page=${page}`);
+    setTimeout(() => {
+      document.getElementById("blog-posts")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  }, [currentPage]);
 
-      if (!response.ok) {
-        throw new Error(`Blog proxy error: ${response.status}`);
-      }
-
-      const result = await response.json();
-
-      const newPosts = sortLatestFirst(result?.posts || []);
-
-      setBlogPosts(newPosts);
-      setPaginationData(result?.pagination || {});
-      setCurrentPage(result?.pagination?.current_page || page);
-      setActiveCategory("All");
-
-      setTimeout(() => {
-        document.getElementById("blog-posts")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }, 100);
-    } catch (error) {
-      console.error("Error changing blog page:", error);
-    } finally {
-      setLoading(false);
+  const renderPageArrow = (page, label, icon) => {
+    if (page < 1 || page > totalPages) {
+      return (
+        <button
+          type="button"
+          className="rs-blog-page-arrow"
+          aria-label={label}
+          disabled
+        >
+          <i className={icon}></i>
+        </button>
+      );
     }
+
+    return (
+      <Link
+        href={getPageHref(page)}
+        scroll={false}
+        className="rs-blog-page-arrow"
+        aria-label={label}
+        onNavigate={() => handlePageNavigate(page)}
+      >
+        <i className={icon}></i>
+      </Link>
+    );
   };
 
   const pageNumbers = useMemo(() => {
@@ -185,10 +209,17 @@ export default function BlogList({ posts = [], pagination = {} }) {
     pages.push(2);
     pages.push(3);
 
-    if (currentPage > 4 && currentPage < totalPages - 3) {
-      pages.push("ellipsis-start");
+    if (currentPage > 3 && currentPage < totalPages - 2) {
+      // No "..." when the current page directly follows 3 or precedes the last 3.
+      if (currentPage > 4) {
+        pages.push("ellipsis-start");
+      }
+
       pages.push(currentPage);
-      pages.push("ellipsis-end");
+
+      if (currentPage < totalPages - 3) {
+        pages.push("ellipsis-end");
+      }
     } else if (currentPage >= totalPages - 3) {
       pages.push("ellipsis-start");
     } else {
@@ -437,7 +468,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
           {featuredPost && (
             <article className="rs-blog-featured" data-aos="fade-up">
               <Link
-                href={`/blog/${featuredPost.slug || featuredPost.id}`}
+                href={`/blog/${featuredPost.slug || featuredPost.id}/`}
                 className="rs-blog-featured-image"
               >
                 {renderImage(featuredPost, true)}
@@ -467,7 +498,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
                 </div>
 
                 <h3>
-                  <Link href={`/blog/${featuredPost.slug || featuredPost.id}`}>
+                  <Link href={`/blog/${featuredPost.slug || featuredPost.id}/`}>
                     {featuredPost.title || featuredPost.name || "Untitled Post"}
                   </Link>
                 </h3>
@@ -475,7 +506,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
                 <p>{getExcerpt(featuredPost, 220)}</p>
 
                 <Link
-                  href={`/blog/${featuredPost.slug || featuredPost.id}`}
+                  href={`/blog/${featuredPost.slug || featuredPost.id}/`}
                   className="rs-blog-read-more"
                 >
                   Read Article
@@ -499,7 +530,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
                   data-aos-delay={(index % 3) * 100}
                 >
                   <Link
-                    href={`/blog/${post.slug || post.id}`}
+                    href={`/blog/${post.slug || post.id}/`}
                     className="rs-blog-card-image-wrap"
                   >
                     {renderImage(post)}
@@ -531,7 +562,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
                     </div>
 
                     <h3>
-                      <Link href={`/blog/${post.slug || post.id}`}>
+                      <Link href={`/blog/${post.slug || post.id}/`}>
                         {post.title || post.name || "Untitled Post"}
                       </Link>
                     </h3>
@@ -539,7 +570,7 @@ export default function BlogList({ posts = [], pagination = {} }) {
                     <p>{getExcerpt(post)}</p>
 
                     <Link
-                      href={`/blog/${post.slug || post.id}`}
+                      href={`/blog/${post.slug || post.id}/`}
                       className="rs-blog-read-more"
                     >
                       Read Article
@@ -554,17 +585,6 @@ export default function BlogList({ posts = [], pagination = {} }) {
       </section>
 
       {/* =====================================
-          LOADING
-      ====================================== */}
-
-      {loading && (
-        <div className="rs-blog-loading">
-          <span className="rs-blog-spinner"></span>
-          <span>Loading blogs...</span>
-        </div>
-      )}
-
-      {/* =====================================
           PAGINATION
       ====================================== */}
 
@@ -572,14 +592,11 @@ export default function BlogList({ posts = [], pagination = {} }) {
         <section id="blog-pagination" className="rs-blog-pagination">
           <div className="container">
             <div className="rs-blog-pagination-wrapper">
-              <button
-                type="button"
-                className="rs-blog-page-arrow"
-                disabled={currentPage <= 1 || loading}
-                onClick={() => handlePageChange(currentPage - 1)}
-              >
-                <i className="bi bi-chevron-left"></i>
-              </button>
+              {renderPageArrow(
+                currentPage - 1,
+                "Previous page",
+                "bi bi-chevron-left",
+              )}
 
               <div className="rs-blog-page-numbers">
                 {pageNumbers.map((page, index) => {
@@ -595,29 +612,27 @@ export default function BlogList({ posts = [], pagination = {} }) {
                   }
 
                   return (
-                    <button
+                    <Link
                       key={page}
-                      type="button"
-                      disabled={loading}
+                      href={getPageHref(page)}
+                      scroll={false}
                       className={`rs-blog-page-number ${
                         currentPage === page ? "active" : ""
                       }`}
-                      onClick={() => handlePageChange(page)}
+                      aria-current={currentPage === page ? "page" : undefined}
+                      onNavigate={() => handlePageNavigate(page)}
                     >
                       {page}
-                    </button>
+                    </Link>
                   );
                 })}
               </div>
 
-              <button
-                type="button"
-                className="rs-blog-page-arrow"
-                disabled={currentPage >= totalPages || loading}
-                onClick={() => handlePageChange(currentPage + 1)}
-              >
-                <i className="bi bi-chevron-right"></i>
-              </button>
+              {renderPageArrow(
+                currentPage + 1,
+                "Next page",
+                "bi bi-chevron-right",
+              )}
             </div>
           </div>
         </section>

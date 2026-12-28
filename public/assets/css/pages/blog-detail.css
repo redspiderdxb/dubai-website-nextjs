@@ -1616,3 +1616,129 @@
   }
 
 }
+
+/* =========================================================
+   TOC VIEWPORT FIT
+   The TOC must never be taller than the viewport (desktop
+   sticky) or the in-flow mobile block; its list scrolls.
+========================================================= */
+
+.rs-blog-toc {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 22px);
+}
+
+.rs-toc-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 767px) {
+  .rs-blog-toc {
+    max-height: 360px;
+  }
+}
+
+/* =========================================================
+   CONTENT WIDTH = HEADER CONTAINER
+   Header: .rs-main-header .rs-header-inner
+   (max-width 1325px, padding 0 15px, margin 0 auto)
+   Blog content uses the same box so its left and right
+   edges line up with the logo and navigation.
+========================================================= */
+
+.rs-blog-wrapper {
+  max-width: 1325px;
+}
+
+.rs-blog-body-layout {
+  max-width: none;
+}
+
+.rs-blog-feature-image {
+  max-width: none;
+}
+
+.rs-related-section .container {
+  max-width: 1325px;
+}
+
+/* =========================================================
+   TOC SCROLLBAR (thin, hover/scroll reveal)
+   Native scrollbar hidden; the TOC still scrolls.
+   The thumb is drawn by BlogDetailSidebar.js.
+========================================================= */
+
+.rs-blog-toc {
+  position: relative;
+}
+
+.rs-toc-nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rs-toc-nav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.rs-toc-track {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  width: 3px;
+  height: 0;
+  border-radius: 3px;
+  background: #efeaed;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.rs-toc-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 36px;
+  border-radius: 3px;
+  background: #d71920;
+  transform: translateY(0);
+}
+
+.rs-blog-toc.is-scrollable.is-scroll-visible .rs-toc-track {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .rs-toc-track {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-toc-track {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RELATED BLOG POSTS — PUBLISH DATE
+========================================================= */
+
+.rs-related-date {
+  display: block;
+  margin-top: 6px;
+  color: #7a737d;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.rs-related-date--light {
+  color: rgba(255, 255, 255, 0.85);
+}
