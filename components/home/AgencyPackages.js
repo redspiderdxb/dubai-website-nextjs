@@ -365,7 +365,7 @@ export default function AgencyPackages() {
                 </div>
               </div>
 
-              <Link href="/contact-us" className="rs-opportunity__contact">
+              <Link href="/contact-us/" className="rs-opportunity__contact">
                 Contact us
                 <i className="bi bi-arrow-up-right" aria-hidden="true" />
               </Link>
@@ -412,7 +412,7 @@ export default function AgencyPackages() {
                   </div>
                 </div>
 
-                <Button color="red" href="/about-us" className="mt-1">
+                <Button color="red" href="/about-us/" className="mt-1">
                   Know More About
                 </Button>
               </div>

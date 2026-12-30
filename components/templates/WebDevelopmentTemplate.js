@@ -103,10 +103,48 @@ const WORKFLOW_STEPS = [
   },
 ];
 
+const PROJECT_CONSIDERATIONS = [
+  {
+    title: "Content Management",
+    description:
+      "We plan how your team will add and edit pages, blog posts and images. Depending on the project, we build on WordPress or a custom content management system.",
+  },
+  {
+    title: "User Experience and Enquiries",
+    description:
+      "Navigation, calls to action and enquiry forms are part of the page structure from the start, so visitors can find information and contact you on any device.",
+  },
+  {
+    title: "Growth and Integrations",
+    description:
+      "We plan the build so new pages, features and integrations can be added later. We connect payment gateways and other business tools where the project needs them.",
+  },
+  {
+    title: "Performance, Security and Support",
+    description:
+      "We check page speed, forms and key functions before launch. Routine maintenance, security updates and technical support are available after launch.",
+  },
+];
+
+const WEB_DEVELOPMENT_EXTRA_FAQS = [
+  {
+    question: "Which content management system will my website use?",
+    answer:
+      "We build on WordPress or a custom content management system. We choose the option that fits how your team needs to manage pages, posts and images, and we explain the trade-offs before the build starts.",
+  },
+  {
+    question: "Can my website connect to payment gateways and business systems?",
+    answer:
+      "Yes. We connect payment gateways, booking tools and CRM or other business systems when the project requires them, and we test those connections before launch.",
+  },
+];
+
 export default function WebDevelopmentTemplate({ data }) {
   if (!data) {
     return <div className="text-center py-5">Loading...</div>;
   }
+
+  const isWebDevelopmentService = data.slug === "web-development";
 
   const {
     hero_description,
@@ -468,6 +506,45 @@ export default function WebDevelopmentTemplate({ data }) {
       ),
       show: show_processes,
     },
+    considerations: {
+      component: (
+        <section
+          key="considerations"
+          id="project-considerations"
+          className="rs-creative-services"
+        >
+          <div className="container">
+            <div className="rs-creative-head">
+              <h2>Project Considerations for Web Development in Dubai</h2>
+              <p>
+                Decisions we agree on before the build starts, so your website
+                can be managed and extended as the business grows.
+              </p>
+            </div>
+            <div className="rs-creative-card-grid">
+              {PROJECT_CONSIDERATIONS.map((item, index) => (
+                <article key={item.title} className="rs-creative-card">
+                  <div className="rs-creative-card__top">
+                    <span className="rs-creative-card__num">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4">
+              Running an online store as well?{" "}
+              <a href="/service/ecommerce-web-design-dubai/">
+                See our ecommerce website development services in Dubai.
+              </a>
+            </p>
+          </div>
+        </section>
+      ),
+      show: isWebDevelopmentService,
+    },
     gallery: {
       component: (
         <WebDevelopmentPortfolio
@@ -488,7 +565,11 @@ export default function WebDevelopmentTemplate({ data }) {
       component: (
         <ServiceFaqs
           key="faqs"
-          faqs={faqs}
+          faqs={
+            isWebDevelopmentService
+              ? [...faqs, ...WEB_DEVELOPMENT_EXTRA_FAQS]
+              : faqs
+          }
           title={faqs_title}
           subtitle={faqs_subtitle}
           idPrefix="webdev"
@@ -522,6 +603,17 @@ export default function WebDevelopmentTemplate({ data }) {
     }
     if (!order.includes("intro") && order.includes("hero")) {
       order.splice(order.indexOf("hero") + 1, 0, "intro");
+    }
+    if (sectionMap.considerations.show && !order.includes("considerations")) {
+      const processIndex = order.indexOf("processes");
+      order =
+        processIndex >= 0
+          ? [
+              ...order.slice(0, processIndex + 1),
+              "considerations",
+              ...order.slice(processIndex + 1),
+            ]
+          : [...order, "considerations"];
     }
     return order
       .map((key) => {

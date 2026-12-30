@@ -211,6 +211,42 @@ const getProjectHost = (url) => {
 const CTA_DESCRIPTION =
   "Let RedSpider be your ecommerce web development agency and help you build a powerful online store that helps you sell more and grow your business.";
 
+const PROJECT_CONSIDERATIONS = [
+  {
+    title: "Products and Store Structure",
+    description:
+      "We plan product pages, categories and the path from browsing to checkout, so customers can find products and complete a purchase on mobile and desktop.",
+  },
+  {
+    title: "Payments and Checkout",
+    description:
+      "We integrate secure payment gateways and test the checkout before launch, so each order can be completed without errors.",
+  },
+  {
+    title: "Platform Choice",
+    description:
+      "We help you choose between platforms such as Shopify, WooCommerce and Magento, or a custom build with Laravel, based on your product range, budget and growth plans.",
+  },
+  {
+    title: "Inventory, Orders and Growth",
+    description:
+      "We can build inventory and order management systems, multi-vendor marketplaces, and redesigns or migrations of existing stores as your business grows.",
+  },
+];
+
+const ECOMMERCE_EXTRA_FAQS = [
+  {
+    question: "Can you move my existing online store to a new platform?",
+    answer:
+      "Yes. Ecommerce website redesign and migration is one of our services. Send us details of your current store so we can confirm what a move would involve.",
+  },
+  {
+    question: "Do you set up payment gateways on the store?",
+    answer:
+      "Yes. We integrate secure payment gateways into the store and test the checkout before launch.",
+  },
+];
+
 export default function EcommerceTemplate({ data }) {
   // All portfolio cards are static now; API projects are no longer rendered here
   const portfolioProjects = FIXED_PORTFOLIO_PROJECTS;
@@ -277,6 +313,8 @@ export default function EcommerceTemplate({ data }) {
     "Lifestyle & Luxury Brands",
     "Educational Products",
   ];
+
+  const isEcommerceService = data.slug === "ecommerce-web-design-dubai";
 
   const faqData =
     faqs.length > 0
@@ -667,11 +705,50 @@ export default function EcommerceTemplate({ data }) {
       ),
       show: portfolioProjects.length > 0,
     },
+    considerations: {
+      component: (
+        <section
+          key="considerations"
+          id="ecommerce-considerations"
+          className="rs-creative-services"
+        >
+          <div className="container">
+            <div className="rs-creative-head">
+              <h2>Ecommerce Website Planning in Dubai</h2>
+              <p>
+                Practical decisions we agree on before development, from product
+                structure and payments to operations and future growth.
+              </p>
+            </div>
+            <div className="rs-creative-card-grid">
+              {PROJECT_CONSIDERATIONS.map((item, index) => (
+                <article key={item.title} className="rs-creative-card">
+                  <div className="rs-creative-card__top">
+                    <span className="rs-creative-card__num">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4">
+              Building a business website rather than a store?{" "}
+              <a href="/service/web-development/">
+                Read about our web development services in Dubai.
+              </a>
+            </p>
+          </div>
+        </section>
+      ),
+      show: isEcommerceService,
+    },
     faqs: {
       component: (
         <ServiceFaqs
           key="faqs"
-          faqs={faqData}
+          faqs={isEcommerceService ? [...faqData, ...ECOMMERCE_EXTRA_FAQS] : faqData}
           title={faqs_title}
           subtitle={faqs_subtitle}
           idPrefix="ecommerce"
@@ -707,6 +784,17 @@ export default function EcommerceTemplate({ data }) {
         "faqs",
         "cta",
       ];
+    }
+    if (sectionMap.considerations.show && !order.includes("considerations")) {
+      const processIndex = order.indexOf("processes");
+      order =
+        processIndex >= 0
+          ? [
+              ...order.slice(0, processIndex + 1),
+              "considerations",
+              ...order.slice(processIndex + 1),
+            ]
+          : [...order, "considerations"];
     }
     // Portfolio sits directly before FAQ, including for CMS-supplied orders
     if (!order.includes("portfolio")) {

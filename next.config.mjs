@@ -64,56 +64,67 @@ const nextConfig = {
         source: "/about",
         destination: "/about-us/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/portfolio",
         destination: "/our-portfolio/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/contact",
         destination: "/contact-us/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services",
         destination: "/service/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/web-development",
         destination: "/service/web-development/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/graphic-design",
         destination: "/service/graphic-design-services/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/brochure-design",
         destination: "/service/brochure-design-company-in-dubai/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/ecommerce-development-services",
         destination: "/service/ecommerce-web-design-dubai/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/email-marketing-services",
         destination: "/service/email-marketing/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/web-hosting",
         destination: "/service/web-hosting/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/services/logo-designing-company-dubai-brand-identity",
         destination: "/service/logo-designing-company-dubai-brand-identity/",
         permanent: true,
+        statusCode: 301,
       },
 
       // 301 Redirect: Old Logo Design URL → New Logo Design URL
@@ -121,6 +132,7 @@ const nextConfig = {
         source: "/service/logo-designing-company-dubai",
         destination: "/service/logo-designing-company-dubai-brand-identity/",
         permanent: true,
+        statusCode: 301,
       },
 
       // 301 Redirect: Old Graphic Design URL → New Graphic Design URL
@@ -128,12 +140,14 @@ const nextConfig = {
         source: "/service/graphic-design-company-dubai",
         destination: "/service/graphic-design-services/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
         source: "/services/mobile-app-development-company-dubai",
         destination: "/service/mobile-app-development-company-dubai/",
         permanent: true,
+        statusCode: 301,
       },
 
       // 301 Redirect: Old Mobile App Development URL → New Mobile App Development URL
@@ -141,12 +155,14 @@ const nextConfig = {
         source: "/service/mobile-app-development",
         destination: "/service/mobile-app-development-company-dubai/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
         source: "/real-estate-web-design-company",
         destination: "/products/real-estate-portal/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
@@ -154,29 +170,34 @@ const nextConfig = {
         source: "/sub-domains-vs-sub-directories-which-is-better-for-seo",
         destination: "/blog/sub-domains-vs-sub-directories/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
         source: "/sms-marketing-uae",
         destination: "/products/sms-marketing-uae/",
         permanent: true,
+        statusCode: 301,
       },
       {
         source: "/dubizzle-clone-classified-directory",
         destination: "/products/dubizzle-clone/",
         permanent: true,
+        statusCode: 301,
       },
       // 301 Redirect: Old Classified Directory URL → New Dubizzle Clone URL
       {
         source: "/products/classified-directory",
         destination: "/products/dubizzle-clone/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
         source: "/daily-deal-website-script",
         destination: "/products/daily-deal-website-script/",
         permanent: true,
+        statusCode: 301,
       },
 
       // 301 Redirect: Old Daily Deal Website URL → New Daily Deal Website URL
@@ -184,6 +205,7 @@ const nextConfig = {
         source: "/products/daily-deal-website",
         destination: "/products/daily-deal-website-script/",
         permanent: true,
+        statusCode: 301,
       },
 
       {
@@ -721,7 +743,7 @@ const nextConfig = {
       },
       {
         source: "/products/ecommerce-web-design-dubai/",
-        destination: "/service/ecommerce-web-design-dubai",
+        destination: "/service/ecommerce-web-design-dubai/",
         permanent: true,
         statusCode: 301,
       },
