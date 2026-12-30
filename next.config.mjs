@@ -220,7 +220,7 @@ const nextConfig = {
       },
       {
         source: "/blog/best-real-estate-website-and-real-estate-industry/",
-        destination: "/blog/real-estate-website-design-trends-you-need-to-know/",
+        destination: "/blog/real-estate-website-design-trends/",
         permanent: true,
         statusCode: 301,
       },
@@ -232,7 +232,7 @@ const nextConfig = {
       },
       {
         source: "/blog/should-i-optimize-my-website-into-a-more-responsive-one/",
-        destination: "/blog/optimize-website-into-responsive/",
+        destination: "/blog/responsive-web-design-why-your-dubai-business-needs-it/",
         permanent: true,
         statusCode: 301,
       },
@@ -256,7 +256,7 @@ const nextConfig = {
       },
       {
         source: "/blog/sms-marketing-an-amazing-style-to-access-a-wider-range-of-customers/",
-        destination: "/blog/benefits-of-sms-marketing/",
+        destination: "/blog/sms-marketing/",
         permanent: true,
         statusCode: 301,
       },
@@ -334,7 +334,7 @@ const nextConfig = {
       },
       {
         source: "/blog/web-design-impact-beyond-measure-web-designing/",
-        destination: "/blog/how-modern-web-design-impacts-property-sales/",
+        destination: "/blog/real-estate-website-design-dubai-higher-property-sales/",
         permanent: true,
         statusCode: 301,
       },
@@ -370,7 +370,7 @@ const nextConfig = {
       },
       {
         source: "/blog/real-estate-websites-in-dubai-technology-trends/",
-        destination: "/blog/real-estate-website-design-trends-you-need-to-know/",
+        destination: "/blog/real-estate-website-design-trends/",
         permanent: true,
         statusCode: 301,
       },
@@ -418,13 +418,13 @@ const nextConfig = {
       },
       {
         source: "/blog/real-estate-website-companies-in-dubai/",
-        destination: "/blog/real-estate-website-design-trends-you-need-to-know/",
+        destination: "/blog/real-estate-website-design-trends/",
         permanent: true,
         statusCode: 301,
       },
       {
         source: "/real-estate-website-companies-in-dubai/",
-        destination: "/blog/real-estate-website-design-trends-you-need-to-know/",
+        destination: "/blog/real-estate-website-design-trends/",
         permanent: true,
         statusCode: 301,
       },
@@ -552,7 +552,7 @@ const nextConfig = {
       },
       {
         source: "/logo-builds-strong-brand-identity/",
-        destination: "/blog/how-a-professional-logo-builds-strong-brand-identity-in-the-uae/",
+        destination: "/blog/how-strong-logo-design-helps-dubai-brands-stand-out/",
         permanent: true,
         statusCode: 301,
       },
@@ -642,7 +642,7 @@ const nextConfig = {
       },
       {
         source: "/ways-to-improve-page-load-times-for-your-website/",
-        destination: "/blog/improve-page-load-speed/",
+        destination: "/blog/how-to-improve-website-load-time-for-better-user-experience/",
         permanent: true,
         statusCode: 301,
       },
@@ -654,7 +654,7 @@ const nextConfig = {
       },
       {
         source: "/how-a-qualified-dubai-web-design-company-can-benefit-your-business/",
-        destination: "/blog/benefit-of-qualified-web-design-company/",
+        destination: "/blog/how-a-qualified-dubai-web-design-company-can-benefit-your-business/",
         permanent: true,
         statusCode: 301,
       },
@@ -789,13 +789,13 @@ const nextConfig = {
       },
       {
         source: "/blog/elevate-your-online-presence-with-dubai-web-design-company/",
-        destination: "/blog/online-presence-with-professional-web-design/",
+        destination: "/blog/hire-a-website-design-company-in-dubai/",
         permanent: true,
         statusCode: 301,
       },
       {
         source: "/importance-of-usability-in-a-web-design-dubai/",
-        destination: "/blog/tips-for-selecting-web-design-company/",
+        destination: "/blog/top-web-design-companies-in-your-area/",
         permanent: true,
         statusCode: 301,
       },
@@ -903,7 +903,7 @@ const nextConfig = {
       },
       {
         source: "/why-dubais-top-web-design-companies-are-essential-for-your-business-success/",
-        destination: "/blog/web-design-companies-for-business-success/",
+        destination: "/blog/hire-a-website-design-company-in-dubai/",
         permanent: true,
         statusCode: 301,
       },
@@ -921,7 +921,7 @@ const nextConfig = {
       },
       {
         source: "/blog/coolest-ideas-for-web-design-best-choice-for-designers/",
-        destination: "/blog/what-is-the-role-of-a-web-designer-in-dubai/",
+        destination: "/blog/role-of-a-web-designer-in-dubai/",
         permanent: true,
         statusCode: 301,
       },
@@ -957,7 +957,7 @@ const nextConfig = {
       },
       {
         source: "/what-are-the-7-steps-to-web-design-a-complete-guide/",
-        destination: "/blog/complete-guide-to-web-design/",
+        destination: "/blog/what-are-the-7-steps-to-web-design-a-complete-guide/",
         permanent: true,
         statusCode: 301,
       },
@@ -1005,19 +1005,19 @@ const nextConfig = {
       },
       {
         source: "/blog/real-estate-web-design-dubai-for-lead-generation-2026/",
-        destination: "/blog/real-estate-web-design-for-lead-generation/",
+        destination: "/blog/how-real-estate-websites-generate-quality-leads-dubai/",
         permanent: true,
         statusCode: 301,
       },
       {
         source: "/real-estate-web-design-dubai-for-lead-generation-2026/",
-        destination: "/blog/real-estate-web-design-for-lead-generation/",
+        destination: "/blog/how-real-estate-websites-generate-quality-leads-dubai/",
         permanent: true,
         statusCode: 301,
       },
       {
         source: "/blog/ways-to-improve-page-load-times-for-your-website/",
-        destination: "/blog/improve-page-load-speed/",
+        destination: "/blog/how-to-improve-website-load-time-for-better-user-experience/",
         permanent: true,
         statusCode: 301,
       },
@@ -1059,7 +1059,7 @@ const nextConfig = {
       },
       {
         source: "/elevate-your-online-presence-with-dubai-web-design-company/",
-        destination: "/blog/online-presence-with-professional-web-design/",
+        destination: "/blog/hire-a-website-design-company-in-dubai/",
         permanent: true,
         statusCode: 301,
       },
@@ -1167,7 +1167,10 @@ const nextConfig = {
         statusCode: 301,
       },
 
-      // 404 PAGE URLs.xlsx (23 mappings). Append-only; do not alter rules above.
+      // 404 PAGE URLs.xlsx mappings (23), listed here. Rules above this point are blog merge redirects
+      // (lib/blogRedirects.mjs plus the redirect rules in this file, from redspider-blog-redirect-plan.xlsx)
+      // and the 404 fixes from the developer to-do. Keep one rule per source; to change a destination,
+      // update the redirect plan at the same time.
       // Jumeirah uses trailing slash so the existing catch-all can normalize /Jumeirah → /Jumeirah/ first.
       {
         source: "/tag/seo-for-real-estate/",
@@ -1201,7 +1204,7 @@ const nextConfig = {
       },
       {
         source: "/blog/seo-services-in-dubai-what-really-helps-websites-rank-on-google/",
-        destination: "/blog/seo-help-websites-rank-on-google/",
+        destination: "/blog/seo-in-dubai-complete-guide/",
         permanent: true,
         statusCode: 301,
       },
@@ -1304,7 +1307,7 @@ const nextConfig = {
       },
       {
         source: "/how-to-form-404-error-reports-in-wordpress-web-development/",
-        destination: "/blog/forming-404-error/",
+        destination: "/blog/how-to-fix-404-error-reports-in-wordpress-web-development/",
         permanent: true,
         statusCode: 301,
       },
@@ -1348,7 +1351,7 @@ const nextConfig = {
       // December 404 list (New 404 December PDF): exact source -> target, 301.
       {
         source: "/blog/best-graphic-design-company/",
-        destination: "/blog/hire-best-graphic-design-company-dubai/",
+        destination: "/blog/top-10-graphic-design-agencies-in-dubai-for-startups/",
         permanent: true,
         statusCode: 301,
       },
@@ -1366,12 +1369,18 @@ const nextConfig = {
       },
       {
         source: "/blog/magento-website-development/",
-        destination: "/blog/magento-website-development-for-better-online-business/",
+        destination: "/blog/magento-for-ecommerce-platform/",
         permanent: true,
         statusCode: 301,
       },
       {
         source: "/wordpress-cms-advantages/",
+        destination: "/blog/reasons-to-use-a-wordpress-cms-whats-its-attitude-web-development/",
+        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/blog/wordpress-cms-advantages/",
         destination: "/blog/reasons-to-use-a-wordpress-cms-whats-its-attitude-web-development/",
         permanent: true,
         statusCode: 301,
@@ -1390,7 +1399,7 @@ const nextConfig = {
       },
       {
         source: "/blog/use-responsive-website-design/",
-        destination: "/blog/dynamic-causes-to-use-responsive-website-design/",
+        destination: "/blog/responsive-web-design-why-your-dubai-business-needs-it/",
         permanent: true,
         statusCode: 301,
       },
@@ -1402,7 +1411,7 @@ const nextConfig = {
       },
       {
         source: "/blog/the-raising-importance-of-logo-designing/",
-        destination: "/blog/importance-of-logo-design/",
+        destination: "/blog/role-of-logo-for-a-company-how-it-influence/",
         permanent: true,
         statusCode: 301,
       },

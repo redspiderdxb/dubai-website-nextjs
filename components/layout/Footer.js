@@ -36,55 +36,63 @@ export default function Footer() {
   const services = [
     {
       name: "Web Design & Development",
-      path: "/service/web-development",
+      path: "/service/web-development/",
     },
     {
       name: "eCommerce Website Development",
-      path: "/service/ecommerce-web-design-dubai",
+      path: "/service/ecommerce-web-design-dubai/",
     },
     {
       name: "Real Estate Website Design",
-      path: "/products/real-estate-portal",
+      path: "/products/real-estate-portal/",
     },
     {
       name: "Mobile App Development",
-      path: "/service/mobile-app-development-company-dubai",
+      path: "/service/mobile-app-development-company-dubai/",
     },
     {
       name: "Branding & Logo Design",
-      path: "/service/logo-designing-company-dubai-brand-identity",
+      path: "/service/logo-designing-company-dubai-brand-identity/",
     },
     {
       name: "Graphic Design",
-      path: "/service/graphic-design-services",
+      path: "/service/graphic-design-services/",
     },
     {
       name: "Brochure & Company Profile Design",
-      path: "/service/brochure-design-company-in-dubai",
+      path: "/service/brochure-design-company-in-dubai/",
     },
     {
       name: "Email Marketing",
-      path: "/service/email-marketing",
+      path: "/service/email-marketing/",
     },
     {
       name: "SMS Marketing",
-      path: "/products/sms-marketing-uae",
+      path: "/products/sms-marketing-uae/",
     },
     {
       name: "Web Hosting & Server Solutions",
-      path: "/service/web-hosting",
+      path: "/service/web-hosting/",
     },
     {
       name: "WhatsApp Business API Integration",
-      path: "/service/whatsapp-business-api-integration",
+      path: "/service/whatsapp-business-api-integration/",
     },
     {
       name: "Search Engine Optimization",
-      path: "/service/seo-agency-dubai",
+      path: "/service/seo-agency-dubai/",
     },
     {
       name: "Social Media Agency",
-      path: "/social-media-agency-in-dubai",
+      path: "/social-media-agency-in-dubai/",
+    },
+    {
+      name: "Web Design in Sharjah",
+      path: "/web-design-sharjah/",
+    },
+    {
+      name: "Web Design in Abu Dhabi",
+      path: "/web-design-abu-dhabi/",
     },
   ];
 

@@ -6,6 +6,8 @@ import BlogPageTitle from "../../components/blog/BlogPageTitle";
 import BlogDetailMain from "../../components/blog-details/BlogDetailMain";
 
 import { fetchPosts, fetchPostBySlug } from "../../lib/api";
+import { getListedBlogPosts } from "../../lib/blogListing";
+import blogRelatedMap from "../../lib/blogRelatedMap.json";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -365,12 +367,16 @@ export async function getStaticProps({ params }) {
     ================================================= */
 
     const pinnedSlugs = RELATED_POST_OVERRIDES[params.slug];
+    const mappedSlugs = blogRelatedMap[params.slug];
 
     let recentPosts;
 
-    if (pinnedSlugs) {
+    if (pinnedSlugs || mappedSlugs) {
+      // Same-topic list built offline in lib/blogRelatedMap.json, so it is the same on every load.
+      const slugsToFetch = pinnedSlugs || mappedSlugs;
+
       const pinnedPosts = await Promise.all(
-        pinnedSlugs.map((slug) =>
+        slugsToFetch.map((slug) =>
           fetchPostBySlug(slug).catch((error) => {
             console.error(`RELATED POST ERROR (${slug}):`, error);
             return null;
@@ -382,9 +388,10 @@ export async function getStaticProps({ params }) {
         .filter((item) => item && String(item.id) !== String(post.id))
         .slice(0, 4);
     } else {
-      const result = await fetchPosts(1);
-
-      const allPosts = Array.isArray(result?.posts) ? result.posts : [];
+      const allPosts = await getListedBlogPosts().catch((error) => {
+        console.error("RELATED FALLBACK ERROR:", error);
+        return [];
+      });
 
       recentPosts = allPosts
         .filter((item) => String(item.id) !== String(post.id))

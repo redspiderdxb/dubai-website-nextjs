@@ -1,4 +1,5 @@
 import PageStyles from "../components/seo/PageStyles";
+import { getBlogPage, getListedBlogPosts } from "../lib/blogListing";
 import SEO from "../components/seo/SEO";
 import Layout from "../components/layout/Layout";
 
@@ -15,7 +16,6 @@ import AgencyPackages from "../components/home/AgencyPackages";
 import {
   fetchHomepageData,
   fetchFeaturedServices,
-  fetchPosts,
   fetchAllGalleries,
 } from "../lib/api";
 import { getGoogleReviews } from "../lib/googleReviews";
@@ -119,7 +119,9 @@ export async function getStaticProps() {
     const [initialServices, initialBlogResult, galleriesResult, googleReviews] =
       await Promise.all([
         fetchFeaturedServices(servicesLimit),
-        fetchPosts(1),
+        getListedBlogPosts()
+          .then((listed) => ({ posts: getBlogPage(listed, 1).posts }))
+          .catch(() => ({ posts: [] })),
         fetchAllGalleries(),
         getGoogleReviews(),
       ]);

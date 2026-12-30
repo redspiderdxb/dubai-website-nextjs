@@ -1,4 +1,6 @@
-﻿export default async function handler(req, res) {
+﻿import { getBlogPage, getListedBlogPosts } from "../../lib/blogListing";
+
+export default async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({
       message: "Method not allowed",
@@ -25,29 +27,11 @@
   }
 
   try {
-    const response = await fetch(`${API_URL}/posts?page=${page}`, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "X-API-KEY": API_KEY,
-      },
-      cache: "no-store",
-    });
+    // Throws on an API failure; the caller gets a 500 response.
+    const listed = await getListedBlogPosts();
+    const { posts, pagination } = getBlogPage(listed, page);
 
-    if (!response.ok) {
-      console.error("Blog API error:", response.status);
-
-      return res.status(response.status).json({
-        message: "Failed to fetch blog posts",
-      });
-    }
-
-    const data = await response.json();
-
-    return res.status(200).json({
-      posts: data?.data || [],
-      pagination: data?.meta || {},
-    });
+    return res.status(200).json({ posts, pagination });
   } catch (error) {
     console.error("Blog proxy error:", error);
 

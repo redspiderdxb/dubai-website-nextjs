@@ -378,7 +378,10 @@ export default function EcommerceTemplate({ data }) {
                 <p className="rs-ecom-intro__support">
                   From product pages to payments and order management, we plan
                   each step so customers can browse, trust and complete a
-                  purchase.
+                  purchase.{" "}
+                  <Link href="/blog/magento-for-ecommerce-platform/">
+                    Read our reasons to prefer Magento for an ecommerce platform.
+                  </Link>
                 </p>
                 <a className="rs-ecom-intro__cta" href="#ecommerce-solutions">
                   Explore store solutions

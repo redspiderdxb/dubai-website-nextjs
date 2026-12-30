@@ -265,7 +265,10 @@ export default function WebDevelopmentTemplate({ data }) {
                   From a straightforward business website to a custom platform, we
                   plan the content structure and technical requirements early so
                   your team can manage the site and add features as the business
-                  grows.
+                  grows.{" "}
+                  <a href="/blog/responsive-web-design-why-your-dubai-business-needs-it/">
+                    Read our guide to responsive web design for Dubai businesses.
+                  </a>
                 </p>
                 <a className="rs-creative-link" href="#web-development-services">
                   Explore our services

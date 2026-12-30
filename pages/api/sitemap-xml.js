@@ -1,4 +1,5 @@
 import {
+  collectSitemapLastmods,
   collectSitemapPaths,
   fetchSitemapLinkGroups,
   SITEMAP_STATIC_PAGES,
@@ -18,18 +19,23 @@ function normalizeUrl(url) {
   return url.endsWith("/") ? url : `${url}/`;
 }
 
-function buildSitemapXml(paths) {
+function buildSitemapXml(paths, lastmods = new Map()) {
   const productionUrls = paths
-    .map((path) => normalizeUrl(`${SITE_URL}${path}`))
-    .filter(isProductionSitemapUrl);
+    .map((path) => ({ path, url: normalizeUrl(`${SITE_URL}${path}`) }))
+    .filter((entry) => isProductionSitemapUrl(entry.url));
 
   const urlsXml = productionUrls
-    .map(
-      (url) => `
+    .map(({ path, url }) => {
+      const lastmod = lastmods.get(path);
+
+      return `
   <url>
-    <loc>${escapeXml(url)}</loc>
-  </url>`,
-    )
+    <loc>${escapeXml(url)}</loc>${
+      lastmod ? `
+    <lastmod>${escapeXml(lastmod)}</lastmod>` : ""
+    }
+  </url>`;
+    })
     .join("");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -53,9 +59,12 @@ export default async function handler(req, res) {
     portfolio: [],
   });
 
+  let lastmods = new Map();
+
   try {
     const groups = await fetchSitemapLinkGroups();
     paths = collectSitemapPaths(groups);
+    lastmods = collectSitemapLastmods(groups);
 
     console.log(
       `SITEMAP XML: ${groups.services.length} services, ${groups.products.length} products, ${groups.blogs.length} blogs, ${paths.length} total paths`,
@@ -64,7 +73,7 @@ export default async function handler(req, res) {
     console.error("SITEMAP XML generation error:", error);
   }
 
-  const xml = buildSitemapXml(paths);
+  const xml = buildSitemapXml(paths, lastmods);
 
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
   res.setHeader(

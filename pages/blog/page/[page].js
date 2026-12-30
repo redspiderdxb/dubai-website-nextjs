@@ -1,6 +1,6 @@
 // Blog listing pages 2 onwards: /blog/page/2/, /blog/page/3/ ...
 
-import { fetchPosts } from "../../../lib/api";
+import { getBlogPage, getListedBlogPosts } from "../../../lib/blogListing";
 
 export { default } from "../../blog";
 
@@ -29,12 +29,9 @@ export async function getStaticProps({ params }) {
     };
   }
 
-  const { posts, pagination } = await fetchPosts(page);
-
-  // Throwing on an API failure keeps the last good page instead of caching a 404.
-  if (!pagination?.last_page) {
-    throw new Error(`Blog list API failed for page ${page}`);
-  }
+  // Throws on an API failure, which keeps the last good page instead of caching a 404.
+  const listed = await getListedBlogPosts();
+  const { posts, pagination } = getBlogPage(listed, page);
 
   if (!posts.length) {
     return {

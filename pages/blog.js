@@ -1,6 +1,7 @@
 // pages/blog.js
 
 import PageStyles from "../components/seo/PageStyles";
+import { getBlogPage, getListedBlogPosts } from "../lib/blogListing";
 import Layout from "../components/layout/Layout";
 import SEO from "../components/seo/SEO";
 import BlogHero from "../components/blog/BlogHero";
@@ -56,43 +57,14 @@ export default function Blog({ posts, pagination }) {
 
 export async function getStaticProps() {
   try {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL;
-    const API_KEY = process.env.API_KEY || process.env.NEXT_PUBLIC_API_KEY;
-
-    if (!API_URL || !API_KEY) {
-      console.error("Blog API configuration is missing.");
-
-      return {
-        props: {
-          posts: [],
-          pagination: {},
-        },
-
-        revalidate: 60,
-      };
-    }
-
-    const response = await fetch(`${API_URL}/posts?page=1`, {
-      method: "GET",
-
-      headers: {
-        Accept: "application/json",
-        "X-API-KEY": API_KEY,
-      },
-
-      cache: "no-store",
-    });
-
-    if (!response.ok) {
-      throw new Error(`Blog API error: ${response.status}`);
-    }
-
-    const data = await response.json();
+    // Throws on an API failure, which keeps the last good page.
+    const listed = await getListedBlogPosts();
+    const { posts, pagination } = getBlogPage(listed, 1);
 
     return {
       props: {
-        posts: data?.data || [],
-        pagination: data?.meta || {},
+        posts,
+        pagination,
       },
 
       revalidate: 60,
