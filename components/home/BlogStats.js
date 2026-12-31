@@ -37,6 +37,20 @@ export default function BlogStats({
           { number: "14", label: "Years of Excellence" },
         ];
 
+  const formatCardDate = (date) => {
+    if (!date) return null;
+
+    const parsed = new Date(date);
+    if (Number.isNaN(parsed.getTime())) return null;
+
+    return parsed.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+  };
+
   const getImageUrl = (imagePath) => {
     if (!imagePath) return null;
 
@@ -103,6 +117,19 @@ export default function BlogStats({
                         quality={90}
                       />
                     </Link>
+
+                    <p className="rs-home-blog__meta">
+                      {formatCardDate(post.created_at) && (
+                        <time dateTime={post.created_at}>
+                          {formatCardDate(post.created_at)}
+                        </time>
+                      )}
+                      <span>
+                        {typeof post.author === "string" && post.author.trim()
+                          ? post.author.trim()
+                          : "RedSpider"}
+                      </span>
+                    </p>
 
                     <h3 className="rs-home-blog__card-title">
                       <Link href={href}>

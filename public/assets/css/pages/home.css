@@ -8177,7 +8177,7 @@ section.rs-vertical-cards .rs-vertical-cards__card:hover .rs-vertical-cards__tex
 }
 
 .rs-home-blog__card-title {
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   font-size: 18px;
   line-height: 1.4;
   font-weight: var(--heading-font-weight);
@@ -8197,6 +8197,23 @@ section.rs-vertical-cards .rs-vertical-cards__card:hover .rs-vertical-cards__tex
 
 .rs-home-blog__card-title a:hover,
 .rs-home-blog__card-title a:focus-visible {
+  color: #ed1c24;
+}
+
+.rs-home-blog__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.rs-home-blog__meta time + span::before {
+  content: "•";
+  margin-right: 12px;
   color: #ed1c24;
 }
 
